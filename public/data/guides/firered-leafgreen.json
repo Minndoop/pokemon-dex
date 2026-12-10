@@ -1,0 +1,557 @@
+{
+  "game": "firered-leafgreen",
+  "gen": 3,
+  "updated": "2026-12-10",
+  "source": "流程依据神奇宝贝百科《附录:宝可梦 火红/叶绿流程》整理，关键道具对照公开资料核对",
+  "note": "本攻略按推进顺序排列，每条标注「谁给什么」。带 ✦ 的是秘传学习器/招式机，带 ◉ 的是可直接获得的宝可梦。隐藏道具未逐格收录。",
+  "sections": [
+    {
+      "id": "pallet-town",
+      "group": { "zh": "序章", "ja": "序章", "en": "Intro" },
+      "title": { "zh": "真新镇", "ja": "マサラタウン", "en": "Pallet Town" },
+      "loc": "pallet-town",
+      "desc": "开局。出门被大木博士带去研究所，从三只御三家中选一只，劲敌会选克制你的那只。",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "妙蛙种子 / 小火龙 / 杰尼龟", "ja": "フシギダネ / ヒトカゲ / ゼニガメ", "en": "Bulbasaur / Charmander / Squirtle" }, "how": "大木博士研究所，三选一，Lv.5" },
+        { "type": "item", "name": { "zh": "宝可梦图鉴", "ja": "ポケモン図鑑", "en": "Pokédex" }, "how": "把「大木的包裹」送回研究所后，大木博士赠送", "qty": 1 },
+        { "type": "item", "name": { "zh": "城镇地图", "ja": "タウンマップ", "en": "Town Map" }, "how": "劲敌家，与奈奈美（姐姐）对话获得", "qty": 1 },
+        { "type": "tip", "how": "拿到图鉴后再回研究所，可以查看已捕获数量；集齐 60 只后回来换全国图鉴。" }
+      ]
+    },
+    {
+      "id": "route-1",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "1号道路", "ja": "1ばんどうろ", "en": "Route 1" },
+      "loc": "kanto-route-1",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "波波 / 小拉达", "ja": "ポッポ / コラッタ", "en": "Pidgey / Rattata" }, "how": "草丛，Lv.2〜5，最常见的练级对象" },
+        { "type": "tip", "how": "此时还没有精灵球，路过的宝可梦打不了。到常磐市商店买到球再回来抓。" }
+      ]
+    },
+    {
+      "id": "viridian-city",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "常磐市", "ja": "トキワシティ", "en": "Viridian City" },
+      "loc": "viridian-city",
+      "desc": "第一个城镇。道馆大门紧闭，先别管。",
+      "entries": [
+        { "type": "item", "name": { "zh": "包裹", "ja": "おとどけもの", "en": "Oak's Parcel" }, "how": "友好商店（Poké Mart）店员处领取，带回真新镇给大木博士", "qty": 1 },
+        { "type": "item", "name": { "zh": "教学电视", "ja": "おしえテレビ", "en": "Teachy TV" }, "how": "拿到图鉴后，与镇上的老人对话获得", "qty": 1 },
+        { "type": "tip", "how": "商店开始营业：精灵球 ¥200、伤药 ¥300、解毒药 ¥100。出发前至少备 10 个球。" },
+        { "type": "tip", "how": "北部通往 2 号道路，但有个老头挡路，需要先送包裹。" }
+      ]
+    },
+    {
+      "id": "route-22",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "22号道路", "ja": "22ばんどうろ", "en": "Route 22" },
+      "loc": "kanto-route-22",
+      "entries": [
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "往西走会遇到劲敌，强制对战。赢了没有任何道具，但经验可观" },
+        { "type": "pokemon", "name": { "zh": "尼多兰 / 尼多朗 / 猴怪", "ja": "ニドラン♀ / ニドラン♂ / マンキー", "en": "Nidoran♀ / Nidoran♂ / Mankey" }, "how": "草丛，Lv.3〜5。猴怪是本作前期少见的力量型" }
+      ]
+    },
+    {
+      "id": "route-2",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "2号道路", "ja": "2ばんどうろ", "en": "Route 2" },
+      "loc": "kanto-route-2",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "波波 / 小拉达 / 尼多兰 / 尼多朗", "ja": "ポッポ / コラッタ / ニドラン", "en": "Pidgey / Rattata / Nidoran" }, "how": "草丛，Lv.2〜6" },
+        { "type": "tip", "how": "东侧通往地鼠洞的闸口里，图鉴登录满 10 只可找大木博士的助手拿秘传学习器05（闪光）。" },
+        { "type": "tip", "how": "北面就是常磐森林入口。" }
+      ]
+    },
+    {
+      "id": "viridian-forest",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "常磐森林", "ja": "トキワのもり", "en": "Viridian Forest" },
+      "loc": "viridian-forest",
+      "desc": "第一个迷宫，走错会绕圈。有大量的虫系和皮卡丘。",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "皮卡丘", "ja": "ピカチュウ", "en": "Pikachu" }, "how": "草丛，Lv.3〜5，出现率低（约 5%）。想抓电系的话这里是最早的机会" },
+        { "type": "pokemon", "name": { "zh": "绿毛虫 / 独角虫 / 铁甲蛹 / 铁壳蛹", "ja": "キャタピー / ビードル / トランセル / コクーン", "en": "Caterpie / Weedle / Metapod / Kakuna" }, "how": "草丛，Lv.3〜6" },
+        { "type": "tip", "how": "森林里训练家密集，带够伤药。出口在东北侧，通往深灰市。" }
+      ]
+    },
+    {
+      "id": "pewter-city",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "深灰市", "ja": "ニビシティ", "en": "Pewter City" },
+      "loc": "pewter-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 小刚", "ja": "ジムリーダー タケシ", "en": "Gym Leader Brock" }, "how": "岩石属性，Lv.12 小拳石 / Lv.14 大岩蛇。胜利得灰色徽章。草 / 水属性一招秒" },
+        { "type": "item", "name": { "zh": "跑步鞋", "ja": "ランニングシューズ", "en": "Running Shoes" }, "how": "打赢小刚后，在通往 3 号道路的入口处找大木博士的助手领取（按住 B 跑步）", "qty": 1 },
+        { "type": "item", "name": { "zh": "树果粉罐", "ja": "こないれ", "en": "Powder Jar" }, "how": "镇上树果粉屋的男人，告诉他你对树果粉感兴趣" },
+        { "type": "tip", "how": "深灰博物馆可以看化石展，门票 ¥50（后面有化石可以来复活）。" }
+      ]
+    },
+    {
+      "id": "route-3",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "3号道路", "ja": "3ばんどうろ", "en": "Route 3" },
+      "loc": "kanto-route-3",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "波波 / 小拉达 / 猴怪 / 烈雀", "ja": "ポッポ / コラッタ / マンキー / オニスズメ", "en": "Pidgey / Rattata / Mankey / Spearow" }, "how": "草丛，Lv.6〜8" },
+        { "type": "tip", "how": "训练家很多，是刷经验的好路段。尽头接月见山入口的宝可梦中心。" }
+      ]
+    },
+    {
+      "id": "mt-moon",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "月见山", "ja": "おつきみやま", "en": "Mt. Moon" },
+      "loc": "mt-moon",
+      "desc": "第一个大型洞窟。出口处要在两块化石里二选一。",
+      "entries": [
+        { "type": "item", "name": { "zh": "甲壳化石 / 贝壳化石", "ja": "こうらのカセキ / かいのカセキ", "en": "Dome Fossil / Helix Fossil" }, "how": "洞窟出口附近击败研究员后二选一：甲壳化石→化石盔，贝壳化石→菊石兽。红莲镇研究所可复活", "qty": 1 },
+        { "type": "item", "name": { "zh": "月之石", "ja": "つきのいし", "en": "Moon Stone" }, "how": "洞窟内地面拾取（皮皮、尼多王等进化用）" },
+        { "type": "pokemon", "name": { "zh": "鲤鱼王", "ja": "コイキング", "en": "Magikarp" }, "how": "洞窟前的宝可梦中心，卖鲤鱼王的大叔 ¥500 卖你一条（不买也行，后面到处都能钓）" },
+        { "type": "pokemon", "name": { "zh": "超音蝠 / 小拳石 / 派拉斯 / 皮皮", "ja": "ズバット / イシツブテ / パラス / ピッピ", "en": "Zubat / Geodude / Paras / Clefairy" }, "how": "洞内，Lv.7〜12。皮皮出现率低" },
+        { "type": "tip", "how": "洞内岔路多，往上的梯子基本都通出口。带够伤药，B1F 有训练家伏击。" }
+      ]
+    },
+    {
+      "id": "route-4",
+      "group": { "zh": "关都 · 前期", "ja": "カントー・序盤", "en": "Kanto · Early" },
+      "title": { "zh": "4号道路", "ja": "4ばんどうろ", "en": "Route 4" },
+      "loc": "kanto-route-4",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "烈雀 / 猴怪 / 喵喵", "ja": "オニスズメ / マンキー / ニャース", "en": "Spearow / Mankey / Meowth" }, "how": "草丛，Lv.8〜12" },
+        { "type": "tip", "how": "东侧尽头就是华蓝市，有宝可梦中心可以补给。" }
+      ]
+    },
+    {
+      "id": "cerulean-city",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "华蓝市", "ja": "ハナダシティ", "en": "Cerulean City" },
+      "loc": "cerulean-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 小霞", "ja": "ジムリーダー カスミ", "en": "Gym Leader Misty" }, "how": "水属性，Lv.18 海星星 / Lv.21 宝石海星。胜利得蓝色徽章。带电 / 草属性来打" },
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "往北进入 24 号道路前被拦住对战，胜利后获赠声音记录器" },
+        { "type": "item", "name": { "zh": "声音记录器", "ja": "ボイスチェッカー", "en": "Fame Checker" }, "how": "击败劲敌后自动获得，可以查看 NPC 资料", "qty": 1 },
+        { "type": "item", "name": { "zh": "自行车", "ja": "じてんしゃ", "en": "Bicycle" }, "how": "拿枯叶市换来的「兑换券」到镇上的自行车店换（后面才拿得到）" },
+        { "type": "tip", "how": "镇上有间被火箭队占领的民居，从后门进去打倒手下可以拿回道具。" },
+        { "type": "tip", "how": "东侧 9 号道路通往岩山隧道；南侧 5 号道路通往地下通道去枯叶市。" }
+      ]
+    },
+    {
+      "id": "route-24-25",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "24・25号道路 / 华蓝岬", "ja": "24・25ばんどうろ / ハナダのみさき", "en": "Routes 24-25 / Cape Brink" },
+      "loc": "kanto-route-24",
+      "entries": [
+        { "type": "item", "name": { "zh": "金珠", "ja": "きんのたま", "en": "Nugget" }, "how": "24 号道路尽头，火箭队手下会先送你金珠（¥5000）再和你打（隐藏支线）", "qty": 1 },
+        { "type": "item", "name": { "zh": "船票", "ja": "ふねのチケット", "en": "S.S. Ticket" }, "how": "25 号道路尽头「海角小屋」，帮变成皮皮的正辉修好电脑后获得（乘圣安奴号的凭证）", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "蚊香蝌蚪 / 蚊香君 / 走路草", "ja": "ニョロモ / ニョロゾ / ナゾノクサ", "en": "Poliwag / Poliwhirl / Oddish" }, "how": "24・25 号道路草丛与水边，Lv.10〜16（叶绿版限定走路草，火红是喇叭芽）" },
+        { "type": "tip", "how": "25 号道路有六个训练家排成一条线，连着打很耗药，建议先回城补满。" }
+      ]
+    },
+    {
+      "id": "route-5-6",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "5・6号道路 / 地下通道", "ja": "5・6ばんどうろ / ちかどう", "en": "Routes 5-6 / Underground Path" },
+      "loc": "kanto-underground-path",
+      "entries": [
+        { "type": "tip", "how": "金黄市此时被门卫挡住进不去，只能走地下通道绕过城区，直达 6 号道路。" },
+        { "type": "pokemon", "name": { "zh": "喵喵 / 波波 / 胖丁 / 毛球", "ja": "ニャース / ポッポ / プリン / コンパン", "en": "Meowth / Pidgey / Jigglypuff / Venonat" }, "how": "5・6 号道路草丛，Lv.10〜16" }
+      ]
+    },
+    {
+      "id": "vermilion-city",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "枯叶市", "ja": "クチバシティ", "en": "Vermilion City" },
+      "loc": "vermilion-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 马志士", "ja": "ジムリーダー マチス", "en": "Gym Leader Lt. Surge" }, "how": "电属性，Lv.21 雷丘 / Lv.18 电击兽 / Lv.18 小磁怪。胜利得橙色徽章。带地面属性来，电对他无效" },
+        { "type": "item", "name": { "zh": "对战搜寻器", "ja": "バトルサーチャー", "en": "Vs. Seeker" }, "how": "宝可梦中心柜台旁的小女孩赠送，可重复挑战已打败的训练家", "qty": 1 },
+        { "type": "item", "name": { "zh": "兑换券", "ja": "ひきかえけん", "en": "Bike Voucher" }, "how": "宝可梦爱好者俱乐部会长，耐心听完他讲宝可梦后赠送。拿去华蓝市换自行车", "qty": 1 },
+        { "type": "item", "name": { "zh": "破旧钓竿", "ja": "ボロのつりざお", "en": "Old Rod" }, "how": "钓鱼人小屋里的钓鱼大师，告诉他自己喜欢钓鱼" },
+        { "type": "tip", "how": "港口停着圣安奴号，凭船票上船（船上道具和训练家很多，别错过）。" }
+      ]
+    },
+    {
+      "id": "ss-anne",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "圣安奴号", "ja": "サント・アンヌ号", "en": "S.S. Anne" },
+      "loc": "ss-anne",
+      "desc": "一次性地图，下船后不能再上。船上道具和训练家都要在离开前收齐。",
+      "entries": [
+        { "type": "tm", "name": { "zh": "秘传学习器01 居合斩", "ja": "ひでんマシン01 いあいぎり", "en": "HM01 Cut" }, "how": "船长室，替晕船的船长按摩背部后赠送。回常磐市道馆用的就是它", "qty": 1 },
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "船员休息室前强制对战" },
+        { "type": "tip", "how": "B1F 有垃圾桶里的道具、2F 客房有训练家；下船前把全船走一遍。" }
+      ]
+    },
+    {
+      "id": "route-11",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "11号道路", "ja": "11ばんどうろ", "en": "Route 11" },
+      "loc": "kanto-route-11",
+      "entries": [
+        { "type": "item", "name": { "zh": "探宝器", "ja": "ダウジングマシン", "en": "Dowsing Machine" }, "how": "图鉴登录满 30 只后，在 11 号道路闸口二楼找大木博士的助手领取（可探测隐藏道具）", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "催眠貘 / 烈雀 / 大葱鸭", "ja": "スリープ / オニスズメ / カモネギ", "en": "Drowzee / Spearow / Farfetch'd" }, "how": "草丛，Lv.12〜16" }
+      ]
+    },
+    {
+      "id": "digletts-cave",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "地鼠洞 / 2号道路东侧", "ja": "ディグダのあな", "en": "Diglett's Cave" },
+      "loc": "digletts-cave",
+      "entries": [
+        { "type": "item", "name": { "zh": "秘传学习器05 闪光", "ja": "ひでんマシン05 フラッシュ", "en": "HM05 Flash" }, "how": "穿出地鼠洞到 2 号道路，图鉴满 10 只 → 闸口内大木博士的助手赠送。岩山隧道必备", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "地鼠 / 三地鼠", "ja": "ディグダ / ダグトリオ", "en": "Diglett / Dugtrio" }, "how": "洞内，Lv.15〜22。抓一只练到 26 级进化三地鼠，打马志士很轻松" }
+      ]
+    },
+    {
+      "id": "route-9-10",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "9・10号道路", "ja": "9・10ばんどうろ", "en": "Routes 9-10" },
+      "loc": "kanto-route-10",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "小磁怪 / 霹雳电球 / 雷电兽", "ja": "コイル / ビリリダマ / マルマイン", "en": "Magnemite / Voltorb / Electrode" }, "how": "草丛，Lv.14〜18" },
+        { "type": "tip", "how": "10 号道路的宝可梦中心是岩山隧道前最后一个补给点。北面水路可到无人发电厂（后面再来）。" }
+      ]
+    },
+    {
+      "id": "rock-tunnel",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "岩山隧道", "ja": "イワヤマトンネル", "en": "Rock Tunnel" },
+      "loc": "rock-tunnel",
+      "desc": "全程漆黑，必须带会闪光的宝可梦，否则几乎走不出去。",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "小拳石 / 超音蝠 / 大岩蛇 / 卡拉卡拉", "ja": "イシツブテ / ズバット / イワーク / カラカラ", "en": "Geodude / Zubat / Onix / Cubone" }, "how": "洞内，Lv.15〜20" },
+        { "type": "tip", "how": "出口在南侧，出去就是 10 号道路南段，往下即紫苑镇。" }
+      ]
+    },
+    {
+      "id": "lavender-town",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "紫苑镇", "ja": "シオンタウン", "en": "Lavender Town" },
+      "loc": "lavender-town",
+      "entries": [
+        { "type": "item", "name": { "zh": "宝可梦之笛", "ja": "ポケモンのふえ", "en": "Poké Flute" }, "how": "救出宝可梦塔 7F 的富士老人后赠送，用来叫醒挡路的卡比兽", "qty": 1 },
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "宝可梦塔 2F 强制对战" },
+        { "type": "tip", "how": "宝可梦塔 3F 起会遇到「幽灵」，没有西尔佛检视镜打不了，先去玉虹市拿检视镜。" }
+      ]
+    },
+    {
+      "id": "route-8",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "8号道路 / 地下通道", "ja": "8ばんどうろ / ちかどう", "en": "Route 8 / Underground Path" },
+      "loc": "kanto-route-8",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "卡蒂狗 / 六尾 / 呆呆兽", "ja": "ガーディ / ロコン / ヤドン", "en": "Growlithe / Vulpix / Slowpoke" }, "how": "草丛，Lv.15〜20（火红限定卡蒂狗，叶绿限定六尾）" },
+        { "type": "tip", "how": "走地下通道可以避开金黄市，直达 7 号道路接玉虹市。" }
+      ]
+    },
+    {
+      "id": "celadon-city",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "玉虹市", "ja": "タマムシティ", "en": "Celadon City" },
+      "loc": "celadon-city",
+      "desc": "本作最大的购物与支线城市：百货、游戏城、火箭队基地、伊布都在这里。",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 莉佳", "ja": "ジムリーダー エリカ", "en": "Gym Leader Erika" }, "how": "草属性，Lv.29 蔓藤怪 / Lv.24 口呆花 / Lv.29 大王花。胜利得彩虹徽章。火 / 飞行属性完克" },
+        { "type": "item", "name": { "zh": "代币盒", "ja": "コインケース", "en": "Coin Case" }, "how": "餐厅（Restaurant）里坐着的大叔赠送，之后能在游戏城换代币买招式机", "qty": 1 },
+        { "type": "item", "name": { "zh": "茶", "ja": "おちゃ", "en": "Tea" }, "how": "玉虹大厦（Celadon Mansion）里的老婆婆赠送。拿去金黄市给门卫，才能进城", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "伊布", "ja": "イーブイ", "en": "Eevee" }, "how": "玉虹大厦从后门上到顶层，房间里的男人赠送，Lv.25（全作仅此一只）" },
+        { "type": "tip", "how": "百货 4F 卖招式机（TM），2F 卖进化石（火/水/雷之石 ¥2100）。" },
+        { "type": "tip", "how": "游戏城海报后面藏着火箭队基地入口，按海报上的按钮打开。" }
+      ]
+    },
+    {
+      "id": "rocket-hideout",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "火箭队基地", "ja": "ロケットだんアジト", "en": "Rocket Hideout" },
+      "loc": "celadon-city",
+      "desc": "四层迷宫，靠传送地板和电梯移动。",
+      "entries": [
+        { "type": "item", "name": { "zh": "电梯钥匙", "ja": "エレベータのカギ", "en": "Lift Key" }, "how": "B4F 西北房间，打败火箭队手下后掉落", "qty": 1 },
+        { "type": "item", "name": { "zh": "西尔佛检视镜", "ja": "シルフスコープ", "en": "Silph Scope" }, "how": "B4F 击败坂木后获得。带回紫苑镇宝可梦塔才能看见幽灵真身", "qty": 1 },
+        { "type": "tip", "how": "基地里有不少道具散落，B2F 有月之石和 PP 提升剂，走完一圈再上电梯。" }
+      ]
+    },
+    {
+      "id": "pokemon-tower",
+      "group": { "zh": "关都 · 中期", "ja": "カントー・中盤", "en": "Kanto · Mid" },
+      "title": { "zh": "宝可梦塔", "ja": "ポケモンタワー", "en": "Pokémon Tower" },
+      "loc": "pokemon-tower",
+      "entries": [
+        { "type": "item", "name": { "zh": "宝可梦之笛", "ja": "ポケモンのふえ", "en": "Poké Flute" }, "how": "7F 打败三名火箭队手下、救出富士老人后赠送", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "鬼斯 / 鬼斯通 / 卡拉卡拉", "ja": "ゴース / ゴースト / カラカラ", "en": "Gastly / Haunter / Cubone" }, "how": "塔内，Lv.15〜25（卡拉卡拉是稀有出现）" },
+        { "type": "tip", "how": "幽灵真身是嘎啦嘎啦的母亲，只能用西尔佛检视镜看见，打不倒也抓不了。" }
+      ]
+    },
+    {
+      "id": "route-12-15",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "12〜15号道路", "ja": "12〜15ばんどうろ", "en": "Routes 12-15" },
+      "loc": "kanto-route-12",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "卡比兽", "ja": "カビゴン", "en": "Snorlax" }, "how": "12 号道路路口，用宝可梦之笛叫醒后对战，Lv.30（全作两只，另一只在 16 号道路）" },
+        { "type": "item", "name": { "zh": "厉害钓竿", "ja": "すごいつりざお", "en": "Super Rod" }, "how": "12 号道路靠 11 号道路一侧的屋里，钓鱼人兄弟赠送" },
+        { "type": "item", "name": { "zh": "学习装置", "ja": "がくしゅうそうち", "en": "Exp. Share" }, "how": "图鉴满 50 只后，15 号道路闸口二楼找大木博士的助手领取", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "多多 / 蔓藤怪 / 大舌贝", "ja": "ドードー / モンジャラ / シェルダー", "en": "Doduo / Tangela / Shellder" }, "how": "各号道路草丛，Lv.20〜28" }
+      ]
+    },
+    {
+      "id": "fuchsia-city",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "浅红市", "ja": "セキチクシティ", "en": "Fuchsia City" },
+      "loc": "fuchsia-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 阿桔", "ja": "ジムリーダー キョウ", "en": "Gym Leader Koga" }, "how": "毒属性，Lv.37 瓦斯弹 ×2 / Lv.39 臭臭泥 / Lv.43 摩鲁蛾。胜利得粉红徽章。带超能力或地面属性" },
+        { "type": "tm", "name": { "zh": "秘传学习器04 怪力", "ja": "ひでんマシン04 かいりき", "en": "HM04 Strength" }, "how": "在狩猎地带找到「金假牙」（きんのいれば），交给园长巴奥巴换取", "qty": 1 },
+        { "type": "item", "name": { "zh": "好钓竿", "ja": "いいつりざお", "en": "Good Rod" }, "how": "镇上钓鱼大师的弟弟，告诉他自己喜欢钓鱼" },
+        { "type": "tip", "how": "狩猎地带的门票 ¥500，限 30 个球 / 500 步，进去前想好要抓什么。" }
+      ]
+    },
+    {
+      "id": "safari-zone",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "狩猎地带", "ja": "サファリゾーン", "en": "Safari Zone" },
+      "loc": "kanto-safari-zone",
+      "desc": "只能用球抓、不能对战，是很多关都限定宝可梦的唯一来源。",
+      "entries": [
+        { "type": "tm", "name": { "zh": "秘传学习器03 冲浪", "ja": "ひでんマシン03 なみのり", "en": "HM03 Surf" }, "how": "狩猎地带 3 区（西侧）的秘密屋子里，里面的男人赠送", "qty": 1 },
+        { "type": "item", "name": { "zh": "金假牙", "ja": "きんのいれば", "en": "Gold Teeth" }, "how": "狩猎地带 3 区西侧台地附近拾取，交回园长换怪力", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "袋兽 / 飞天螳螂 / 凯罗斯 / 独角犀牛", "ja": "ガルーラ / ストライク / カイロス / サイホーン", "en": "Kangaskhan / Scyther / Pinsir / Rhyhorn" }, "how": "各区域草丛，Lv.20〜28（飞天螳螂为火红限定，凯罗斯为叶绿限定）" },
+        { "type": "pokemon", "name": { "zh": "迷你龙 / 哈克龙", "ja": "ミニリュウ / ハクリュー", "en": "Dratini / Dragonair" }, "how": "3 区水边用钓竿，Lv.15〜25。想练快龙的话必抓" }
+      ]
+    },
+    {
+      "id": "route-16-18",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "16〜18号道路", "ja": "16〜18ばんどうろ", "en": "Routes 16-18" },
+      "loc": "kanto-route-16",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "卡比兽", "ja": "カビゴン", "en": "Snorlax" }, "how": "16 号道路路口，用宝可梦之笛叫醒，Lv.30（第二只）" },
+        { "type": "tm", "name": { "zh": "秘传学习器02 飞翔", "ja": "ひでんマシン02 そらをとぶ", "en": "HM02 Fly" }, "how": "16 号道路的民宅里，女人赠送", "qty": 1 },
+        { "type": "item", "name": { "zh": "护符金币", "ja": "おまもりこばん", "en": "Amulet Coin" }, "how": "图鉴满 40 只后，16 号道路与玉虹市之间闸口二楼找助手领取（战斗金钱翻倍）", "qty": 1 },
+        { "type": "tip", "how": "17 号道路是全程下坡的自行车道，不能往上走，进之前把要办的事办完。" }
+      ]
+    },
+    {
+      "id": "saffron-city",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "金黄市", "ja": "ヤマブキシティ", "en": "Saffron City" },
+      "loc": "saffron-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 娜姿", "ja": "ジムリーダー ナツメ", "en": "Gym Leader Sabrina" }, "how": "超能力属性，Lv.38 吸盘魔偶 / Lv.37 摩鲁蛾 / Lv.38 勇基拉 / Lv.43 胡地。胜利得金黄徽章" },
+        { "type": "item", "name": { "zh": "大师球", "ja": "マスターボール", "en": "Master Ball" }, "how": "打倒西尔佛公司顶层的坂木后，社长赠送（全作唯一）", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "拉普拉斯", "ja": "ラプラス", "en": "Lapras" }, "how": "西尔佛公司 7F，打完劲敌后旁边的人赠送，Lv.25（全作仅此一只）" },
+        { "type": "pokemon", "name": { "zh": "飞腿郎 或 快拳郎", "ja": "サワムラー または エビワラー", "en": "Hitmonlee or Hitmonchan" }, "how": "格斗道场（Fighting Dojo）打败空手道王后二选一" },
+        { "type": "tip", "how": "城市被火箭队封锁，先把西尔佛公司打通才能正常通行。" }
+      ]
+    },
+    {
+      "id": "silph-co",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "西尔佛公司", "ja": "シルフカンパニー", "en": "Silph Co." },
+      "loc": "saffron-city",
+      "desc": "11 层大楼，靠传送地板移动，是全作最长的迷宫。",
+      "entries": [
+        { "type": "item", "name": { "zh": "钥匙卡", "ja": "カードキー", "en": "Card Key" }, "how": "5F 走廊中央拾取，用来打开各层的电子门", "qty": 1 },
+        { "type": "item", "name": { "zh": "大师球", "ja": "マスターボール", "en": "Master Ball" }, "how": "顶层击败坂木，从社长处获得", "qty": 1 },
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "7F 左上房间强制对战" },
+        { "type": "tip", "how": "3F 中间房间的传送板通 7F 左上；5F 有回复点和道具，边打边补。" }
+      ]
+    },
+    {
+      "id": "route-19-20",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "19・20号水路 / 双子岛", "ja": "19・20ばんすいろ / ふたごじま", "en": "Sea Routes 19-20 / Seafoam Islands" },
+      "loc": "seafoam-islands",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "急冻鸟", "ja": "フリーザー", "en": "Articuno" }, "how": "双子岛最深处，Lv.50 定点传说宝可梦（需要会冲浪和怪力推石头）" },
+        { "type": "pokemon", "name": { "zh": "玛瑙水母 / 大舌贝 / 海星星 / 小海狮", "ja": "メノクラゲ / シェルダー / ヒトデマン / パウワウ", "en": "Tentacool / Shellder / Staryu / Seel" }, "how": "水路与岛内，Lv.20〜35" },
+        { "type": "tip", "how": "双子岛的水流推石谜题要按顺序推，推错了可以用出口的洞重置。" }
+      ]
+    },
+    {
+      "id": "cinnabar-island",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "红莲岛", "ja": "グレンアイランド", "en": "Cinnabar Island" },
+      "loc": "cinnabar-island",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 夏伯", "ja": "ジムリーダー カツラ", "en": "Gym Leader Blaine" }, "how": "火属性，Lv.42 卡蒂狗 / Lv.40 小火马 / Lv.42 烈焰马 / Lv.47 风速狗（叶绿为六尾系）。胜利得深红徽章。道馆门锁着，钥匙在宝可梦屋" },
+        { "type": "pokemon", "name": { "zh": "化石盔 / 菊石兽 / 化石翼龙", "ja": "カブト / オムナイト / プテラ", "en": "Kabuto / Omanyte / Aerodactyl" }, "how": "宝可梦研究所，把化石交给研究员复活（月见山二选一的那块，以及狩猎地带/博物馆拿到的化石）" },
+        { "type": "tip", "how": "研究所里还有一只需要「琥珀」的化石翼龙，琥珀在月见山 B2F。" }
+      ]
+    },
+    {
+      "id": "pokemon-mansion",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "宝可梦屋", "ja": "ポケモンやしき", "en": "Pokémon Mansion" },
+      "loc": "pokemon-mansion",
+      "entries": [
+        { "type": "item", "name": { "zh": "秘密钥匙", "ja": "ひみつのカギ", "en": "Secret Key" }, "how": "屋内深处桌子上，用来打开红莲道馆的门", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "瓦斯弹 / 双弹瓦斯 / 鸭嘴火兽 / 小磁怪", "ja": "ドガース / マタドガス / ブーバー / コイル", "en": "Koffing / Weezing / Magmar / Magnemite" }, "how": "屋内，Lv.28〜34" },
+        { "type": "tip", "how": "屋里有日记碎片，讲的是超梦实验的记录（剧情彩蛋）。" }
+      ]
+    },
+    {
+      "id": "power-plant",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "无人发电厂", "ja": "むじんはつでんしょ", "en": "Power Plant" },
+      "loc": "kanto-power-plant",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "闪电鸟", "ja": "サンダー", "en": "Zapdos" }, "how": "发电厂最深处，Lv.50 定点传说宝可梦" },
+        { "type": "item", "name": { "zh": "雷之石", "ja": "かみなりのいし", "en": "Thunder Stone" }, "how": "厂内地面拾取" },
+        { "type": "pokemon", "name": { "zh": "小磁怪 / 霹雳电球 / 雷电兽 / 电击兽", "ja": "コイル / ビリリダマ / マルマイン / エレブー", "en": "Magnemite / Voltorb / Electrode / Electabuzz" }, "how": "厂内，Lv.22〜35" }
+      ]
+    },
+    {
+      "id": "route-21",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "21号水路", "ja": "21ばんすいろ", "en": "Sea Route 21" },
+      "loc": "kanto-sea-route-21",
+      "entries": [
+        { "type": "tip", "how": "从真新镇向南冲浪可直达红莲岛，是回关都的最快路线。" },
+        { "type": "pokemon", "name": { "zh": "玛瑙水母 / 海星星 / 鲤鱼王", "ja": "メノクラゲ / ヒトデマン / コイキング", "en": "Tentacool / Staryu / Magikarp" }, "how": "水面，Lv.25〜35" }
+      ]
+    },
+    {
+      "id": "viridian-gym",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "常磐道馆", "ja": "トキワジム", "en": "Viridian Gym" },
+      "loc": "viridian-city",
+      "entries": [
+        { "type": "npc", "name": { "zh": "道馆馆主 坂木", "ja": "ジムリーダー サカキ", "en": "Gym Leader Giovanni" }, "how": "地面属性，Lv.45 三地鼠 / Lv.42 尼多后 / Lv.44 尼多王 / Lv.45 独角犀牛 / Lv.50 铁甲暴龙。胜利得绿色徽章（第 8 枚），道馆里还有会居合斩的树要清" },
+        { "type": "tip", "how": "打赢后坂木消失，道馆从此关闭；这里也是通往 22・23 号道路的必经之路。" }
+      ]
+    },
+    {
+      "id": "route-23",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "23号道路 / 冠军之路", "ja": "23ばんどうろ / チャンピオンロード", "en": "Route 23 / Victory Road" },
+      "loc": "kanto-victory-road-1",
+      "entries": [
+        { "type": "npc", "name": { "zh": "劲敌", "ja": "ライバル", "en": "Rival" }, "how": "22 号道路会再打一场，冠军之路前还有一次" },
+        { "type": "tip", "how": "进入冠军之路需要集齐 8 枚徽章，门口守卫会检查。" },
+        { "type": "pokemon", "name": { "zh": "小拳石 / 大岩蛇 / 腕力 / 独角犀牛", "ja": "イシツブテ / イワーク / ワンリキー / サイホーン", "en": "Geodude / Onix / Machop / Rhyhorn" }, "how": "冠军之路内，Lv.30〜40。腕力练到 28 级进化豪力，通信进化怪力" }
+      ]
+    },
+    {
+      "id": "indigo-plateau",
+      "group": { "zh": "关都 · 后期", "ja": "カントー・終盤", "en": "Kanto · Late" },
+      "title": { "zh": "石英高原（四天王）", "ja": "セキエイこうげん", "en": "Indigo Plateau" },
+      "loc": "indigo-plateau",
+      "desc": "四天王连战，中途只能用药不能回城。等级建议 55 以上，备满回复药和复活药。",
+      "entries": [
+        { "type": "npc", "name": { "zh": "四天王 科拿", "ja": "四天王 カンナ", "en": "Lorelei" }, "how": "冰属性，Lv.52〜54。带格斗 / 岩石 / 电属性" },
+        { "type": "npc", "name": { "zh": "四天王 希巴", "ja": "四天王 シバ", "en": "Bruno" }, "how": "格斗属性，Lv.51〜56。超能力 / 飞行属性好用" },
+        { "type": "npc", "name": { "zh": "四天王 菊子", "ja": "四天王 キクコ", "en": "Agatha" }, "how": "幽灵 / 毒属性，Lv.54〜58。超能力属性克制" },
+        { "type": "npc", "name": { "zh": "四天王 阿渡", "ja": "四天王 ワタル", "en": "Lance" }, "how": "龙属性，Lv.56〜62。冰属性一招带走快龙" },
+        { "type": "npc", "name": { "zh": "冠军 劲敌", "ja": "チャンピオン ライバル", "en": "Champion Rival" }, "how": "最终战，Lv.59〜63。胜利后登录名人堂，进入二周目" }
+      ]
+    },
+    {
+      "id": "one-island",
+      "group": { "zh": "七之岛", "ja": "七島", "en": "Sevii Islands" },
+      "title": { "zh": "一之岛", "ja": "1のしま", "en": "One Island" },
+      "loc": "one-island",
+      "desc": "打完红莲道馆后乘海烈焰马号抵达。七之岛剧情的起点。",
+      "entries": [
+        { "type": "item", "name": { "zh": "三岛通行船券", "ja": "トライパス", "en": "Tri-Pass" }, "how": "宝可梦网络中心的正辉（Celio）赠送，可在一〜三之岛间往返", "qty": 1 },
+        { "type": "item", "name": { "zh": "陨石", "ja": "いんせき", "en": "Meteorite" }, "how": "与网络中心的正辉对话后获得，要送去二之岛" },
+        { "type": "tip", "how": "灯火温泉的老爷爷送你秘传学习器06（碎岩），在去灯塔的路上别错过。" }
+      ]
+    },
+    {
+      "id": "two-island",
+      "group": { "zh": "七之岛", "ja": "七島", "en": "Sevii Islands" },
+      "title": { "zh": "二之岛", "ja": "2のしま", "en": "Two Island" },
+      "loc": "two-island",
+      "entries": [
+        { "type": "npc", "name": { "zh": "小迷的父亲", "ja": "ロストの父", "en": "Lostelle's father" }, "how": "游戏城的店主，女儿小迷在三之岛走失，帮他找人" },
+        { "type": "item", "name": { "zh": "月之石", "ja": "つきのいし", "en": "Moon Stone" }, "how": "在三之岛树果森林救出小迷后回来复命，父亲赠送", "qty": 1 }
+      ]
+    },
+    {
+      "id": "three-island",
+      "group": { "zh": "七之岛", "ja": "七島", "en": "Sevii Islands" },
+      "title": { "zh": "三之岛 / 树果森林", "ja": "3のしま / きのみのもり", "en": "Three Island / Berry Forest" },
+      "loc": "berry-forest",
+      "entries": [
+        { "type": "npc", "name": { "zh": "小迷", "ja": "ロスト", "en": "Lostelle" }, "how": "树果森林深处，被引梦貘人缠住，打赢后救出" },
+        { "type": "item", "name": { "zh": "月之石", "ja": "つきのいし", "en": "Moon Stone" }, "how": "三之岛港口右侧草地拾取 / 树果森林内也有" },
+        { "type": "pokemon", "name": { "zh": "派拉斯 / 蛋蛋 / 蔓藤怪", "ja": "パラス / タマタマ / モンジャラ", "en": "Paras / Exeggcute / Tangela" }, "how": "树果森林，Lv.20〜30" },
+        { "type": "tip", "how": "树果森林地上散落大量树果，走一圈能捡几十个。" }
+      ]
+    },
+    {
+      "id": "four-island",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "四之岛 / 冰冻洞窟", "ja": "4のしま / いてだきのどうくつ", "en": "Four Island / Icefall Cave" },
+      "loc": "icefall-cave",
+      "entries": [
+        { "type": "item", "name": { "zh": "彩虹通行船券", "ja": "レインボーパス", "en": "Rainbow Pass" }, "how": "把红宝石交给一之岛的正辉后获得，可前往四〜七之岛", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "急冻鸟（Lv.50 可重遇）", "ja": "フリーザー", "en": "Articuno" }, "how": "冰冻洞窟最深处的冰面区域（二周目剧情相关）" },
+        { "type": "tip", "how": "四之岛有培育屋，可以寄存宝可梦生蛋。" }
+      ]
+    },
+    {
+      "id": "five-island",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "五之岛", "ja": "5のしま", "en": "Five Island" },
+      "loc": "five-island",
+      "entries": [
+        { "type": "tip", "how": "岛上有培育屋和水上小屋，是刷蛋与练级的好地方。" },
+        { "type": "pokemon", "name": { "zh": "玛力露 / 乌波 / 圆丝蛛", "ja": "マリル / ウパー / イトマル", "en": "Marill / Wooper / Spinarak" }, "how": "五之岛草原，Lv.20〜35" }
+      ]
+    },
+    {
+      "id": "six-island",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "六之岛 / 遗迹之谷", "ja": "6のしま / いせきのたに", "en": "Six Island / Ruin Valley" },
+      "loc": "six-island",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "未知图腾", "ja": "アンノーン", "en": "Unown" }, "how": "遗迹之谷的洞窟内，各字母形态（七岛遗迹洞窟）" },
+        { "type": "item", "name": { "zh": "蓝宝石", "ja": "サファイア", "en": "Sapphire" }, "how": "打倒火箭队仓库的研究员后获得，交给正辉完成网络中心修复", "qty": 1 },
+        { "type": "tip", "how": "六之岛的洞窟需要怪力推石和冲浪，进入前带好秘传招式。" }
+      ]
+    },
+    {
+      "id": "seven-island",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "七之岛 / 七岛遗迹", "ja": "7のしま / タノビーいせき", "en": "Seven Island / Tanoby Ruins" },
+      "loc": "seven-island",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "未知图腾（全部字母）", "ja": "アンノーン", "en": "Unown" }, "how": "七岛遗迹的七个房间，按解谜顺序开启" },
+        { "type": "tip", "how": "七之岛有对战塔（Trainer Tower），通关后可以挑战高难度连战。" }
+      ]
+    },
+    {
+      "id": "mt-ember",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "灯火山 / 灯火山路", "ja": "ともしびやま / ともしびのみち", "en": "Mt. Ember / Kindle Road" },
+      "loc": "mt-ember",
+      "entries": [
+        { "type": "item", "name": { "zh": "红宝石", "ja": "べにいろのたま", "en": "Ruby" }, "how": "灯火山山脚击败火箭队手下后，进入洞穴在最深处取得，交给正辉换彩虹通行船券", "qty": 1 },
+        { "type": "tm", "name": { "zh": "秘传学习器06 碎岩", "ja": "ひでんマシン06 いわくだき", "en": "HM06 Rock Smash" }, "how": "灯火温泉的老爷爷赠送（去灯火山路上）", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "火焰鸟", "ja": "ファイヤー", "en": "Moltres" }, "how": "灯火山山顶，Lv.50 定点传说宝可梦" }
+      ]
+    },
+    {
+      "id": "birth-island",
+      "group": { "zh": "七之岛 · 二周目", "ja": "七島・後半", "en": "Sevii · Post-game" },
+      "title": { "zh": "诞生之岛 / 脐眼岩", "ja": "たんじょうのしま / へそのいわ", "en": "Birth Island / Navel Rock" },
+      "loc": "birth-island",
+      "entries": [
+        { "type": "pokemon", "name": { "zh": "代欧奇希斯", "ja": "デオキシス", "en": "Deoxys" }, "how": "诞生之岛，需要活动配送的极光船票（Aurora Ticket）；推三角谜题后 Lv.30 出现" },
+        { "type": "pokemon", "name": { "zh": "凤王 / 洛奇亚", "ja": "ホウオウ / ルギア", "en": "Ho-Oh / Lugia" }, "how": "脐眼岩，需要神秘船票（Mystic Ticket）；Lv.70 各一只" }
+      ]
+    },
+    {
+      "id": "national-dex",
+      "group": { "zh": "二周目", "ja": "クリア後", "en": "Post-game" },
+      "title": { "zh": "全国图鉴 / 华蓝洞窟", "ja": "全国図鑑 / ハナダのどうくつ", "en": "National Dex / Cerulean Cave" },
+      "loc": "cerulean-cave",
+      "entries": [
+        { "type": "item", "name": { "zh": "全国图鉴", "ja": "全国図鑑", "en": "National Pokédex" }, "how": "图鉴登录满 60 只 + 登录名人堂后，回真新镇找大木博士升级", "qty": 1 },
+        { "type": "pokemon", "name": { "zh": "超梦", "ja": "ミュウツー", "en": "Mewtwo" }, "how": "华蓝洞窟最深处，Lv.70 定点传说宝可梦（需全国图鉴 + 冲浪 + 怪力）" },
+        { "type": "tip", "how": "华蓝洞窟的宝可梦等级 40+，去之前把队伍练到 60 以上，带足高级球。" }
+      ]
+    }
+  ]
+}

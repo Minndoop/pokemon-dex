@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../store'
 import { go } from '../App'
-import { pick, ITEM_CAT_ZH } from '../lib/format'
+import { pick, ITEM_CAT_ZH, normSearch, matchName } from '../lib/format'
+import { SearchBox } from './SearchBox'
 
 export function ItemsView({ query }) {
   const { items, game, guide } = useStore()
@@ -39,14 +40,14 @@ export function ItemsView({ query }) {
   }, [pool])
 
   const list = useMemo(() => {
-    const kw = q.trim().toLowerCase()
+    const kw = normSearch(q.trim())
     return pool
       .filter((it) => {
         if (cat && String(it.cat) !== cat) return false
         if (!kw) return true
         return [it.name?.zh, it.name?.ja, it.name?.en, it.key]
           .filter(Boolean)
-          .some((n) => n.toLowerCase().includes(kw))
+          .some((n) => matchName(n, kw))
       })
       .sort((a, b) => a.id - b.id)
   }, [pool, q, cat])
@@ -68,16 +69,8 @@ export function ItemsView({ query }) {
         {guide ? ' · 已关联攻略获得方式' : ' · 该版本攻略待补'}
       </p>
 
-      <div className="row" style={{ marginBottom: 12 }}>
-        <div className="search-box">
-          <span style={{ color: 'var(--ink-3)' }}>⌕</span>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="搜索道具名（中・日・英）"
-            inputMode="search"
-          />
-        </div>
+      <div className="row" style={{ marginBottom: 12, alignItems: 'flex-start' }}>
+        <SearchBox value={q} onValue={setQ} placeholder="搜索道具名（中・日・英）" />
         <select
           className="chip"
           value={cat}

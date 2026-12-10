@@ -344,6 +344,212 @@ select {
   padding: 1px 5px;
 }
 
+/* ------------------------------------------------ 假名输入 */
+.sbox {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.sbox .search-box {
+  max-width: none;
+  min-width: 0;
+}
+
+/* 键盘展开时占满整行，避免被旁边的按钮挤窄 */
+.sbox.wide {
+  flex: 1 1 100%;
+}
+
+/* 键盘展开时占满整行，避免被旁边的按钮挤窄 */
+.sbox.wide {
+  flex: 1 1 100%;
+}
+
+.kana-btn {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: all 0.12s;
+}
+
+.kana-btn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.kana-btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.kana {
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.kana-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+
+.kana-tabs,
+.kana-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.kana-head .chip {
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+
+.kana-fn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+}
+
+.kana-fn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.kana-grid.yoon {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.kana-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 42px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.kana-key small {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.kana-key:active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kana-key.blank {
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------ 日文对照 */
+.jp-sec {
+  margin-bottom: 22px;
+}
+
+.jp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+
+.jp-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.jp-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.jp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+
+.jp-row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.jp-ja {
+  flex: 0 1 auto;
+  min-width: 96px;
+  max-width: 52%;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.jp-zh {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.jp-note {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

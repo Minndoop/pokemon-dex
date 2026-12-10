@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { spriteUrl } from '../lib/data'
-import { pick, triName } from '../lib/format'
+import { pick, triName, normSearch, matchName } from '../lib/format'
 import { go } from '../App'
+import { KanaInput } from './KanaInput'
+import { readKanaOpen, writeKanaOpen } from './SearchBox'
 
 const NAV = [
   { key: 'pokedex', label: '图鉴', ico: '◉', path: '/pokedex' },
   { key: 'moves', label: '招式', ico: '✦', path: '/moves' },
   { key: 'items', label: '道具', ico: '◈', path: '/items' },
   { key: 'guide', label: '攻略', ico: '☰', path: '/guide' },
+  { key: 'jp', label: '日文', ico: 'あ', path: '/jp' },
 ]
 
 export function Shell({ active, children }) {
@@ -138,7 +141,15 @@ function GamePicker({ onClose }) {
 function SearchOverlay({ onClose }) {
   const { index, moves, items, game } = useStore()
   const [q, setQ] = useState('')
+  const [kana, setKana] = useState(readKanaOpen)
   const inputRef = useRef(null)
+
+  const toggleKana = () => {
+    const next = !kana
+    setKana(next)
+    writeKanaOpen(next)
+    if (next) inputRef.current?.blur()
+  }
   useEffect(() => {
     inputRef.current?.focus()
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -146,7 +157,7 @@ function SearchOverlay({ onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const kw = q.trim().toLowerCase()
+  const kw = normSearch(q.trim())
 
   const hitPoke = useMemo(() => {
     if (!kw) return []
@@ -156,8 +167,8 @@ function SearchOverlay({ onClose }) {
         res.unshift(p)
         continue
       }
-      const names = [p.name?.zh, p.name?.ja, p.name?.en].filter(Boolean).map((s) => s.toLowerCase())
-      if (names.some((n) => n.includes(kw))) res.push(p)
+      const names = [p.name?.zh, p.name?.ja, p.name?.en].filter(Boolean)
+      if (names.some((n) => matchName(n, kw))) res.push(p)
       if (res.length > 14) break
     }
     return res.slice(0, 14)
@@ -167,8 +178,8 @@ function SearchOverlay({ onClose }) {
     if (!kw || !moves) return []
     const res = []
     for (const m of Object.values(moves)) {
-      const names = [m.name?.zh, m.name?.ja, m.name?.en].filter(Boolean).map((s) => s.toLowerCase())
-      if (names.some((n) => n.includes(kw))) res.push(m)
+      const names = [m.name?.zh, m.name?.ja, m.name?.en].filter(Boolean)
+      if (names.some((n) => matchName(n, kw))) res.push(m)
       if (res.length > 8) break
     }
     return res.slice(0, 8)
@@ -178,8 +189,8 @@ function SearchOverlay({ onClose }) {
     if (!kw || !items) return []
     const res = []
     for (const it of Object.values(items)) {
-      const names = [it.name?.zh, it.name?.ja, it.name?.en].filter(Boolean).map((s) => s.toLowerCase())
-      if (names.some((n) => n.includes(kw))) res.push(it)
+      const names = [it.name?.zh, it.name?.ja, it.name?.en].filter(Boolean)
+      if (names.some((n) => matchName(n, kw))) res.push(it)
       if (res.length > 8) break
     }
     return res.slice(0, 8)
@@ -199,11 +210,27 @@ function SearchOverlay({ onClose }) {
             placeholder="搜索宝可梦 / 招式 / 道具（中・日・英）"
             style={{ border: 0, outline: 0, background: 'none', flex: 1, fontSize: 15 }}
           />
+          <button
+            className={'kana-btn' + (kana ? ' on' : '')}
+            onClick={toggleKana}
+            title="假名输入：打不出日文时点这里"
+          >
+            あ
+          </button>
           <button className="icon-btn" onClick={onClose}>
             ✕
           </button>
         </div>
         <div className="sheet-body">
+          {kana && (
+            <div style={{ padding: '8px 6px 4px' }}>
+              <KanaInput
+                onInput={(ch) => setQ((v) => v + ch)}
+                onBackspace={() => setQ((v) => v.slice(0, -1))}
+                onClear={() => setQ('')}
+              />
+            </div>
+          )}
           {!kw && (
             <div style={{ padding: '18px 12px', color: 'var(--ink-3)', fontSize: 12.5 }}>
               输入中文名、日文名、英文名或图鉴编号，例如「喷火龙」「リザードン」「charizard」「6」

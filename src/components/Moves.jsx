@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../store'
-import { pick, CLASS_LABEL, machineMap, TYPE_COLORS, REAL_TYPES } from '../lib/format'
+import { pick, CLASS_LABEL, machineMap, TYPE_COLORS, REAL_TYPES, normSearch, matchName } from '../lib/format'
 import { TypeChip } from './ui'
+import { SearchBox } from './SearchBox'
 
 export function MovesView({ query }) {
   const { moves, meta, game, machines } = useStore()
@@ -15,7 +16,7 @@ export function MovesView({ query }) {
 
   const list = useMemo(() => {
     if (!moves) return []
-    const kw = q.trim().toLowerCase()
+    const kw = normSearch(q.trim())
     return Object.values(moves).filter((m) => {
       if (type && m.type !== type) return false
       if (cls && m.cls !== cls) return false
@@ -23,7 +24,7 @@ export function MovesView({ query }) {
       if (!kw) return true
       return [m.name?.zh, m.name?.ja, m.name?.en, m.key]
         .filter(Boolean)
-        .some((n) => n.toLowerCase().includes(kw))
+        .some((n) => matchName(n, kw))
     })
   }, [moves, q, type, cls, onlyTM, mm])
 
@@ -43,16 +44,8 @@ export function MovesView({ query }) {
         全 {Object.keys(moves).length} 个招式 · {pick(game?.name)} 招式机 {Object.keys(mm).length} 个
       </p>
 
-      <div className="row" style={{ marginBottom: 10 }}>
-        <div className="search-box">
-          <span style={{ color: 'var(--ink-3)' }}>⌕</span>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="搜索招式名（中・日・英）"
-            inputMode="search"
-          />
-        </div>
+      <div className="row" style={{ marginBottom: 10, alignItems: 'flex-start' }}>
+        <SearchBox value={q} onValue={setQ} placeholder="搜索招式名（中・日・英）" />
         <button className={'chip' + (onlyTM ? ' on' : '')} onClick={() => setOnlyTM(!onlyTM)}>
           仅本作招式机
         </button>

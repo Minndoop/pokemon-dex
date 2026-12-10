@@ -6,6 +6,7 @@ import { PokemonView } from './components/Pokemon'
 import { MovesView } from './components/Moves'
 import { ItemsView } from './components/Items'
 import { GuideView } from './components/Guide'
+import { JpView } from './components/JpPhrases'
 
 function parseHash() {
   const raw = (location.hash || '#/pokedex').slice(1) || '/pokedex'
@@ -55,6 +56,8 @@ function Routes() {
   else if (seg === 'moves') view = <MovesView query={query} />
   else if (seg === 'items') view = <ItemsView query={query} />
   else if (seg === 'guide') view = <GuideView anchor={id} />
+  else if (seg === 'jp') view = <JpView />
+  else if (seg === 'jp') view = <JpView />
 
   return <Shell active={seg === 'pokemon' ? 'pokedex' : seg || 'pokedex'}>{view}</Shell>
 }

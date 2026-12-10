@@ -271,6 +271,34 @@ export const ITEM_CAT_ZH = {
   25: '强化道具', 26: '重要道具', 27: '材料', 28: '食材',
 }
 
+/* ------------------------------------------------ 日文搜索归一化
+   目的：用假名键盘拼词时会有几种「看起来一样但码位不同」的情况，全部抹平后再比较。
+   1. 片假名 → 平假名（他可能用片假名搜平假名写的名字）
+   2. 小字 → 大字（っゃゅょ 等；键盘上没放小字键，拼「しゃ」会变成「しや」）
+   3. 全角数字 → 半角（「１０まんボルト」里的 10）
+*/
+const SMALL_KANA = {
+  ぁ: 'あ', ぃ: 'い', ぅ: 'う', ぇ: 'え', ぉ: 'お',
+  っ: 'つ', ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ゎ: 'わ',
+}
+
+export const normJa = (s) =>
+  String(s || '')
+    .replace(/[\uff10-\uff19]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/[ぁぃぅぇぉっゃゅょゎ]/g, (c) => SMALL_KANA[c])
+
+/** 搜索用的统一形态：归一化 + 小写 */
+export const normSearch = (s) => normJa(s).toLowerCase()
+
+/** 匹配名称：先精确，再忽略长音符「ー」兜底（打漏或错位时也能命中） */
+export const matchName = (name, kw) => {
+  const n = normSearch(name)
+  if (n.includes(kw)) return true
+  const k = kw.replace(/[ー－-]/g, '')
+  return k.length > 1 && n.replace(/ー/g, '').includes(k)
+}
+
 export const REAL_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 
 /** 种族值配色：越低越红，越高越绿 */

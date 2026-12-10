@@ -392,6 +392,12 @@ select {
   color: var(--accent-ink);
 }
 
+@media (min-width: 720px) {
+  .kana {
+    max-width: 560px;
+  }
+}
+
 .kana {
   margin-top: 8px;
   padding: 9px;

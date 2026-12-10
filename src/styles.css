@@ -556,6 +556,19 @@ select {
   margin-top: 2px;
 }
 
+.jp-en {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

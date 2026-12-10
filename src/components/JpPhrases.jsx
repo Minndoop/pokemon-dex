@@ -13,7 +13,7 @@ export function JpView() {
     return JP_GROUPS.map((g) => ({
       ...g,
       items: g.items.filter((it) =>
-        [it.ja, it.zh, it.note].filter(Boolean).some((s) => s.toLowerCase().includes(kw))
+        [it.ja, it.zh, it.en, it.note].filter(Boolean).some((s) => s.toLowerCase().includes(kw))
       ),
     })).filter((g) => g.items.length)
   }, [kw])
@@ -42,6 +42,7 @@ export function JpView() {
               <div className="jp-row" key={it.ja}>
                 <div className="jp-ja">{it.ja}</div>
                 <div className="jp-zh">
+                  {it.en && <span className="jp-en">{it.en}</span>}
                   {it.zh}
                   {it.note && <span className="jp-note">{it.note}</span>}
                 </div>

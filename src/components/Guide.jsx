@@ -5,7 +5,7 @@ import { go } from '../App'
 
 const ICO = { item: '◈', tm: '✦', pokemon: '◉', npc: '☻', tip: '※', place: '⌂', tmhm: '✦' }
 
-const GUIDE_GAMES = ['firered-leafgreen']
+const GUIDE_GAMES = ['firered-leafgreen', 'emerald', 'ruby-sapphire']
 
 export function GuideView({ anchor }) {
   const { guide, game, games, selectGame, meta } = useStore()
@@ -66,7 +66,7 @@ export function GuideView({ anchor }) {
           </div>
           <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
             图鉴、招式、道具、进化、遭遇这些「数据类」内容全世代都已可用；但「谁在哪给你什么道具」这类
-            <b>攻略类</b>内容必须逐条人工整理，目前只完成了火红／叶绿。
+            <b>攻略类</b>内容必须逐条人工整理，目前完成了第三世代的火红／叶绿、绿宝石、红宝石／蓝宝石。
           </div>
           <div className="row" style={{ marginTop: 16 }}>
             {GUIDE_GAMES.map((k) => {

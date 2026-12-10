@@ -223,7 +223,17 @@ select {
   background: var(--surface);
   font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
   transition: border-color 0.15s, transform 0.15s;
+}
+
+/* 版本名过长（日文版名尤其长）时省略，避免顶栏换行变高 */
+.game-switch > span:not(.gen-dot):not(.caret) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
 }
 
 .game-switch:hover {
@@ -239,6 +249,8 @@ select {
   border-radius: 999px;
   padding: 2px 6px;
   line-height: 1.3;
+  white-space: nowrap;
+  flex: none;
 }
 
 .game-switch .caret {
@@ -258,6 +270,48 @@ select {
   place-items: center;
   border: 1px solid transparent;
   color: var(--ink-2);
+}
+
+/* 主显示语言开关 */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  flex: none;
+}
+
+.lang-switch button {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  line-height: 1.3;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-switch button:hover {
+  color: var(--ink);
+}
+
+.lang-switch button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* 侧边栏里的那一份：撑满宽度、等分 */
+.sidebar .lang-switch {
+  margin: 0 6px;
+}
+
+.sidebar .lang-switch button {
+  flex: 1;
+  padding: 5px 0;
+  font-size: 12.5px;
 }
 
 .icon-btn:hover {
@@ -1474,6 +1528,12 @@ table.tbl tbody tr:hover {
 @media (max-width: 900px) {
   .app {
     grid-template-columns: 1fr;
+  }
+  .game-switch > span:not(.gen-dot):not(.caret) {
+    max-width: 82px;
+  }
+  .lang-switch.compact button {
+    padding: 3px 7px;
   }
   .sidebar {
     display: none;

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../store'
 import { go } from '../App'
-import { pick, TYPE_COLORS, padNo, REAL_TYPES } from '../lib/format'
+import { pick, altNames, TYPE_COLORS, padNo, REAL_TYPES } from '../lib/format'
 import { Sprite, TypeChip } from './ui'
 
 export function PokedexView() {
@@ -28,7 +28,7 @@ export function PokedexView() {
     <>
       <h1 className="page-title">图鉴</h1>
       <p className="page-sub">
-        {pick(game?.name)} · {pick(game?.name, 'ja')} · {pick(game?.name, 'en')} ｜ 收录 {gameDex.length} 只
+        {[pick(game?.name), ...altNames(game?.name)].filter(Boolean).join(' · ')} ｜ 收录 {gameDex.length} 只
         {dexList.length ? ` （${dexList.map((d) => d.name).join(' / ')}）` : ''}
       </p>
 
@@ -95,10 +95,8 @@ function DexCard({ p }) {
       />
       <span className="no">No.{padNo(p.no)}</span>
       <Sprite id={p.id} />
-      <span className="nm">{p.name?.zh || p.name?.en}</span>
-      <span className="alt">
-        {p.name?.ja} · {p.name?.en}
-      </span>
+      <span className="nm">{pick(p.name)}</span>
+      <span className="alt">{altNames(p.name).join(' · ')}</span>
       <span className="types">
         {p.types?.map((t) => (
           <TypeChip key={t} id={t} small />

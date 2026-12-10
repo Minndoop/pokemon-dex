@@ -8,12 +8,34 @@ export const TYPE_COLORS = {
 
 export const LANGS = ['zh', 'ja', 'en']
 export const LANG_LABEL = { zh: '中', ja: '日', en: '英' }
+export const LANG_FULL = { zh: '中文', ja: '日本語', en: 'English' }
 
-export const pick = (obj, lang = 'zh') =>
-  (obj && (obj[lang] || obj.zh || obj.ja || obj.en)) || ''
+/* 主语言：由设置里的语言开关决定（store.jsx 在渲染前调用 setPrimaryLang）。
+   pick / triName / altNames 都读它，所以全站名称、属性、地点等的先后顺序会一起变。 */
+let PRIMARY = 'zh'
 
-/** 三语行的显示顺序：主语言（中）在前 */
-export const triName = (obj) => [pick(obj, 'zh'), pick(obj, 'ja'), pick(obj, 'en')]
+export const setPrimaryLang = (l) => {
+  PRIMARY = LANGS.includes(l) ? l : 'zh'
+}
+export const primaryLang = () => PRIMARY
+
+/** 显示顺序：主语言在最前，其余按 中→日→英 排 */
+export const langOrder = () => [PRIMARY, ...LANGS.filter((l) => l !== PRIMARY)]
+
+export const pick = (obj, lang) => {
+  const l = lang || PRIMARY
+  return (obj && (obj[l] || obj.zh || obj.ja || obj.en)) || ''
+}
+
+/** 三语行（含主语言） */
+export const triName = (obj) => langOrder().map((l) => pick(obj, l))
+
+/** 小字对照行：只给除主语言外的另外两种，避免主名重复出现 */
+export const altNames = (obj) =>
+  langOrder()
+    .slice(1)
+    .map((l) => pick(obj, l))
+    .filter(Boolean)
 
 export const padNo = (n) => (n == null ? '—' : String(n).padStart(3, '0'))
 

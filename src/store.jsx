@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useJSON } from './lib/data'
-import { DEX_ZH } from './lib/format'
+import { DEX_ZH, setPrimaryLang } from './lib/format'
 
 const StoreCtx = createContext(null)
 export const useStore = () => useContext(StoreCtx)
@@ -101,6 +101,9 @@ export function StoreProvider({ children }) {
     const prev = readSaved()
     localStorage.setItem(LS_KEY, JSON.stringify({ ...prev, lang: l }))
   }, [])
+
+  // 主语言要在子组件渲染前写好，pick() 才能按新顺序取值
+  setPrimaryLang(lang)
 
   // 攻略数据（只有部分游戏有）
   const guidePath = game ? `data/guides/${game.key}.json` : null

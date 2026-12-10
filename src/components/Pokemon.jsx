@@ -15,6 +15,9 @@ import {
   METHOD_ORDER,
   ENC_METHOD_LABEL,
   DEX_ZH,
+  altNames,
+  langOrder,
+  LANG_FULL,
 } from '../lib/format'
 import { Sprite, TypeChip, Loading } from './ui'
 
@@ -60,12 +63,11 @@ export function PokemonView({ id }) {
           </div>
           <h1 className="hero-name">{pick(detail.name)}</h1>
           <div className="hero-name-alt">
-            <span>{pick(detail.name, 'ja')}</span>
-            <span>{pick(detail.name, 'en')}</span>
+            {altNames(detail.name).map((n, i) => (
+              <span key={i}>{n}</span>
+            ))}
           </div>
-          <div className="hero-genus">
-            {pick(detail.genus)} · {pick(detail.genus, 'ja')} · {pick(detail.genus, 'en')}
-          </div>
+          <div className="hero-genus">{[pick(detail.genus), ...altNames(detail.genus)].join(' · ')}</div>
           <div className="hero-tags">
             {detail.types?.map((t) => (
               <TypeChip key={t} id={t} />
@@ -97,8 +99,8 @@ export function PokemonView({ id }) {
 
 /* ------------------------------------------------------------ 图鉴 */
 function FlavorTab({ detail, total }) {
-  const langs = ['zh', 'ja', 'en']
-  const labels = { zh: '简体中文', ja: '日本語', en: 'English' }
+  const langs = langOrder()
+  const labels = LANG_FULL
   return (
     <div style={{ display: 'grid', gap: 14 }}>
       {langs.map((l) =>
@@ -232,14 +234,14 @@ function NodeCard({ node, cur }) {
       onClick={() => node.id !== cur && go('/pokemon/' + node.id)}
     >
       <Sprite id={node.id} />
-      <span className="nm">{node.name?.zh || node.name?.en}</span>
-      <span className="nm2">{node.name?.ja}</span>
+      <span className="nm">{pick(node.name)}</span>
+      <span className="nm2">{altNames(node.name)[0]}</span>
     </button>
   )
 }
 
 function Arrow({ conds, evoText }) {
-  const langs = ['zh', 'ja', 'en']
+  const langs = langOrder()
   const texts = langs.map((l) =>
     conds.length ? conds.map((c) => evoText(c, l)).filter(Boolean).join(' / ') : l === 'zh' ? '特殊条件' : ''
   )
@@ -320,16 +322,14 @@ function MovesTab({ detail }) {
                     <div className="tri">
                       <span className="l1">
                         {pick(m.name)}
-                        {m.desc?.zh ? (
+                        {pick(m.desc) ? (
                           <span style={{ fontWeight: 400, color: 'var(--ink-3)', fontSize: 11 }}>
                             {' '}
-                            — {m.desc.zh.slice(0, 30)}
+                            — {pick(m.desc).slice(0, 30)}
                           </span>
                         ) : null}
                       </span>
-                      <span className="l2">
-                        {pick(m.name, 'ja')} · {pick(m.name, 'en')}
-                      </span>
+                      <span className="l2">{altNames(m.name).join(' · ')}</span>
                     </div>
                   </td>
                   <td>
@@ -401,9 +401,7 @@ function EncTab({ detail }) {
         <div className="loc-group" key={g.loc}>
           <div className="loc-head">
             {pick(g.name) || '未知地点'}
-            <span className="alt">
-              {pick(g.name, 'ja')} · {pick(g.name, 'en')}
-            </span>
+            <span className="alt">{altNames(g.name).join(' · ')}</span>
             {guideByLoc.has(g.key) && (
               <button
                 className="badge-tm"
@@ -476,7 +474,7 @@ function DataTab({ detail }) {
               <div style={{ fontWeight: 700, fontSize: 14 }}>
                 {pick(a.name)}
                 <span style={{ fontWeight: 400, color: 'var(--ink-3)', fontSize: 11, marginLeft: 8 }}>
-                  {pick(a.name, 'ja')} · {pick(a.name, 'en')}
+                  {altNames(a.name).join(' · ')}
                 </span>
                 {a.hidden && (
                   <span className="tag" style={{ marginLeft: 8 }}>
@@ -484,8 +482,8 @@ function DataTab({ detail }) {
                   </span>
                 )}
               </div>
-              {a.desc?.zh && (
-                <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 2 }}>{a.desc.zh}</div>
+              {pick(a.desc) && (
+                <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 2 }}>{pick(a.desc)}</div>
               )}
             </div>
           ))}

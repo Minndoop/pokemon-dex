@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { spriteUrl } from '../lib/data'
-import { pick, triName, normSearch, matchName } from '../lib/format'
+import { pick, altNames, normSearch, matchName } from '../lib/format'
 import { go } from '../App'
 import { KanaInput } from './KanaInput'
+import { LangSwitch } from './ui'
 import { readKanaOpen, writeKanaOpen } from './SearchBox'
 
 const NAV = [
@@ -52,6 +53,7 @@ export function Shell({ active, children }) {
             </button>
           ))}
         </nav>
+        <LangSwitch />
         <div className="sidebar-foot">
           数据：PokéAPI 开放数据
           <br />
@@ -67,6 +69,7 @@ export function Shell({ active, children }) {
             <span className="caret">▾</span>
           </button>
           <div className="spacer" />
+          <LangSwitch compact />
           <button className="icon-btn" title="搜索（⌘K）" onClick={() => setSearchOpen(true)}>
             ⌕
           </button>
@@ -122,9 +125,7 @@ function GamePicker({ onClose }) {
                   >
                     <div>
                       <div className="nm">{pick(x.name)}</div>
-                      <div className="alt">
-                        {pick(x.name, 'ja')} · {pick(x.name, 'en')}
-                      </div>
+                      <div className="alt">{altNames(x.name).join(' · ')}</div>
                     </div>
                     {x.key === game?.key && <span className="check">✓</span>}
                   </button>
@@ -250,11 +251,9 @@ function SearchOverlay({ onClose }) {
               <img src={spriteUrl(p.id)} alt="" loading="lazy" />
               <div className="tri">
                 <span className="l1">
-                  {p.name?.zh || p.name?.en} <span className="mono">#{String(p.id).padStart(4, '0')}</span>
+                  {pick(p.name)} <span className="mono">#{String(p.id).padStart(4, '0')}</span>
                 </span>
-                <span className="l2">
-                  {p.name?.ja} · {p.name?.en}
-                </span>
+                <span className="l2">{altNames(p.name).join(' · ')}</span>
               </div>
             </button>
           ))}
@@ -270,9 +269,7 @@ function SearchOverlay({ onClose }) {
             >
               <div className="tri">
                 <span className="l1">{pick(m.name)}</span>
-                <span className="l2">
-                  {pick(m.name, 'ja')} · {pick(m.name, 'en')}
-                </span>
+                <span className="l2">{altNames(m.name).join(' · ')}</span>
               </div>
             </button>
           ))}
@@ -288,9 +285,7 @@ function SearchOverlay({ onClose }) {
             >
               <div className="tri">
                 <span className="l1">{pick(it.name)}</span>
-                <span className="l2">
-                  {pick(it.name, 'ja')} · {pick(it.name, 'en')}
-                </span>
+                <span className="l2">{altNames(it.name).join(' · ')}</span>
               </div>
             </button>
           ))}

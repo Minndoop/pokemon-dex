@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store'
-import { pick } from '../lib/format'
+import { pick, altNames } from '../lib/format'
 import { go } from '../App'
 
 const ICO = { item: '◈', tm: '✦', pokemon: '◉', npc: '☻', tip: '※', place: '⌂', tmhm: '✦' }
@@ -95,7 +95,7 @@ export function GuideView({ anchor }) {
     <>
       <h1 className="page-title">攻略 · {pick(game?.name)}</h1>
       <p className="page-sub">
-        {pick(game?.name, 'ja')} · {pick(game?.name, 'en')} ｜ {sections.length} 个地点
+        {altNames(game?.name).join(' · ')} ｜ {sections.length} 个地点
         {guide.updated ? ` ｜ 整理于 ${guide.updated}` : ''}
       </p>
 
@@ -133,9 +133,7 @@ export function GuideView({ anchor }) {
             <section className="card guide-sec" id={'sec-' + s.id} key={s.id} ref={(el) => (refs.current[s.id] = el)}>
               <h3>
                 {pick(s.title)}
-                <span className="alt">
-                  {pick(s.title, 'ja')} · {pick(s.title, 'en')}
-                </span>
+                <span className="alt">{altNames(s.title).join(' · ')}</span>
               </h3>
               {s.desc && (
                 <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 6, lineHeight: 1.6 }}>
@@ -150,9 +148,7 @@ export function GuideView({ anchor }) {
                       {e.name ? (
                         <div className="title">
                           {pick(e.name)}
-                          <span className="alt">
-                            {[pick(e.name, 'ja'), pick(e.name, 'en')].filter(Boolean).join(' · ')}
-                          </span>
+                          <span className="alt">{altNames(e.name).join(' · ')}</span>
                           {e.qty ? <span className="qty">×{e.qty}</span> : null}
                         </div>
                       ) : null}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../store'
-import { pick, CLASS_LABEL, machineMap, TYPE_COLORS, REAL_TYPES, normSearch, matchName } from '../lib/format'
+import { pick, altNames, CLASS_LABEL, machineMap, TYPE_COLORS, REAL_TYPES, normSearch, matchName } from '../lib/format'
 import { TypeChip } from './ui'
 import { SearchBox } from './SearchBox'
 
@@ -111,10 +111,8 @@ export function MovesView({ query }) {
                   <td>
                     <div className="tri">
                       <span className="l1">{pick(m.name)}</span>
-                      <span className="l2">
-                        {pick(m.name, 'ja')} · {pick(m.name, 'en')}
-                      </span>
-                      {m.desc?.zh && <span className="desc">{m.desc.zh}</span>}
+                      <span className="l2">{altNames(m.name).join(' · ')}</span>
+                      {pick(m.desc) && <span className="desc">{pick(m.desc)}</span>}
                     </div>
                   </td>
                   <td>

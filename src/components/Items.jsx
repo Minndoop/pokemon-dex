@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../store'
 import { go } from '../App'
-import { pick, ITEM_CAT_ZH, normSearch, matchName } from '../lib/format'
+import { pick, altNames, ITEM_CAT_ZH, normSearch, matchName } from '../lib/format'
 import { SearchBox } from './SearchBox'
 
 export function ItemsView({ query }) {
@@ -114,13 +114,11 @@ export function ItemsView({ query }) {
                         </span>
                       )}
                     </span>
-                    <span className="l2">
-                      {pick(it.name, 'ja') || '—'} · {pick(it.name, 'en') || '—'}
-                    </span>
+                    <span className="l2">{altNames(it.name).join(' · ') || '—'}</span>
                   </div>
-                  {(it.effect?.zh || it.desc?.zh) && (
-                    <div className="desc">{it.effect?.zh || it.desc?.zh}</div>
-                  )}
+                  {pick(it.desc) || pick(it.effect) ? (
+                    <div className="desc">{pick(it.desc) || pick(it.effect)}</div>
+                  ) : null}
                   {found?.slice(0, 2).map((f, i) => (
                     <div
                       key={i}

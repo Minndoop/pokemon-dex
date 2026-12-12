@@ -4,11 +4,28 @@ import { go } from '../App'
 import { pick, altNames, TYPE_COLORS, padNo, REAL_TYPES } from '../lib/format'
 import { Sprite, TypeChip } from './ui'
 
+const FILTER_KEY = 'dex.pokedex.filter.v1'
+
+function readFilter() {
+  try {
+    return JSON.parse(sessionStorage.getItem(FILTER_KEY)) || {}
+  } catch {
+    return {}
+  }
+}
+
 export function PokedexView() {
   const { game, gameDex, index, meta, dexList } = useStore()
-  const [q, setQ] = useState('')
-  const [type, setType] = useState(null)
-  const [scope, setScope] = useState('game')
+  const [q, setQ] = useState(() => readFilter().q || '')
+  const [type, setType] = useState(() => readFilter().type ?? null)
+  const [scope, setScope] = useState(() => readFilter().scope || 'game')
+
+  // 从详情页返回、刷新页面都保持筛选条件
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(FILTER_KEY, JSON.stringify({ q, type, scope }))
+    } catch {}
+  }, [q, type, scope])
 
   const source = scope === 'game' ? gameDex : index.map((p) => ({ ...p, no: p.id }))
 

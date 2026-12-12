@@ -323,6 +323,53 @@ export const matchName = (name, kw) => {
 
 export const REAL_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 
+/**
+ * 旧世代相性差异：PokéAPI 给的是最新（第六世代起）的表，按图鉴版本回退。
+ * 结构：[攻击属性][防御属性] = 倍率
+ */
+const EFF_FIX_1 = {
+  // 第一世代：虫→毒 2×、毒→虫 2×、幽灵→超能力 0×、冰→火 1×
+  7: { 4: 2 },
+  4: { 7: 2 },
+  8: { 14: 0 },
+  15: { 10: 1 },
+}
+// 第二~五世代：钢抗幽灵、恶
+const EFF_FIX_5 = { 9: { 8: 0.5, 17: 0.5 } }
+
+/**
+ * 属性相性：给定防御方属性组合，算出受到各属性攻击时的倍率分组。
+ * efficacy[攻击属性][防御属性] = 倍率（1 / 2 / 0.5 / 0）
+ * gen 用于套用该世代实际生效的属性表（第一世代无钢/恶，第六世代入妖精）
+ */
+export function typeMatchups(defTypes, efficacy, gen = 9) {
+  const out = { weak4: [], weak2: [], resist2: [], resist4: [], immune: [], normal: [] }
+  if (!efficacy || !defTypes?.length) return out
+
+  // 第一世代没有钢（9）/恶（17）/妖精（18）；第六世代前没有妖精
+  const types =
+    gen <= 1
+      ? REAL_TYPES.filter((t) => t !== 9 && t !== 17 && t !== 18)
+      : gen < 6
+        ? REAL_TYPES.filter((t) => t !== 18)
+        : REAL_TYPES
+  const fix = gen <= 1 ? { ...EFF_FIX_5, ...EFF_FIX_1 } : gen <= 5 ? EFF_FIX_5 : null
+  const factor = (atk, d) => fix?.[atk]?.[d] ?? efficacy[atk]?.[d] ?? 1
+
+  for (const id of types) {
+    const atk = String(id)
+    const raw = defTypes.reduce((acc, d) => acc * factor(atk, d), 1)
+    const f = Math.round(raw * 100) / 100
+    if (f === 0) out.immune.push(id)
+    else if (f === 0.25) out.resist4.push(id)
+    else if (f === 0.5) out.resist2.push(id)
+    else if (f === 2) out.weak2.push(id)
+    else if (f === 4) out.weak4.push(id)
+    else out.normal.push(id)
+  }
+  return out
+}
+
 /** 种族值配色：越低越红，越高越绿 */
 export const statColor = (v) => {
   if (v == null) return 'var(--line)'

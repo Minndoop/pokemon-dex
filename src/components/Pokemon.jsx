@@ -7,6 +7,7 @@ import {
   padNo,
   CLASS_LABEL,
   statColor,
+  typeMatchups,
   makeEvoText,
   mergeLearn,
   machineMap,
@@ -430,12 +431,54 @@ function EncTab({ detail }) {
   )
 }
 
+/* ------------------------------------------------------------ 属性相性 */
+function MatchupBlock({ types }) {
+  const { meta, game } = useStore()
+  const gen = game?.gen || 9
+  const g = useMemo(() => typeMatchups(types, meta?.efficacy, gen), [types, meta, gen])
+  const rows = [
+    { k: 'weak4', mult: '×4', name: '弱点', tone: 'bad' },
+    { k: 'weak2', mult: '×2', name: '弱点', tone: 'bad' },
+    { k: 'resist2', mult: '×½', name: '抵抗', tone: 'good' },
+    { k: 'resist4', mult: '×¼', name: '抵抗', tone: 'good' },
+    { k: 'immune', mult: '×0', name: '免疫', tone: 'mute' },
+  ]
+
+  return (
+    <div className="card" style={{ padding: '16px 20px' }}>
+      <div className="section-label" style={{ marginTop: 0 }}>
+        属性相性
+      </div>
+      {rows.map((r) =>
+        g[r.k].length ? (
+          <div className="mu-row" key={r.k}>
+            <span className={'mu-tag ' + r.tone}>
+              <b>{r.mult}</b>
+              <i>{r.name}</i>
+            </span>
+            <span className="mu-chips">
+              {g[r.k].map((id) => (
+                <TypeChip key={id} id={id} small />
+              ))}
+            </span>
+          </div>
+        ) : null
+      )}
+      <div className="mu-hint">
+        按第{gen}世代规则计算 · 受到上述属性攻击时的伤害倍率，未列出的属性为 ×1
+      </div>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------ 数据 */
 function DataTab({ detail }) {
   const { meta } = useStore()
   const total = Object.values(detail.stats || {}).reduce((a, b) => a + (b || 0), 0)
   return (
     <div style={{ display: 'grid', gap: 14 }}>
+      <MatchupBlock types={detail.types} />
+
       <div className="card" style={{ padding: '16px 20px' }}>
         <div className="section-label" style={{ marginTop: 0 }}>
           种族值

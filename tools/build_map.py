@@ -42,9 +42,9 @@ PINS = [
     ("kanto-power-plant", 548, 222, "place", "发电厂", "left"),
     ("digletts-cave", 522, 328, "place", "地鼠洞", "right"),
     ("kanto-safari-zone", 400, 396, "place", "狩猎地带", "top"),
-    ("ss-anne", 492, 366, "place", "圣安奴号", "left"),
+    ("ss-anne", 492, 372, "place", "圣安奴号", "bottom"),
     ("pokemon-tower", 604, 270, "place", "宝可梦塔", "right"),
-    ("pokemon-mansion", 152, 518, "place", "宝可梦屋", "right"),
+    ("pokemon-mansion", 166, 520, "place", "宝可梦屋", "right"),
     ("kanto-underground-path", 430, 300, "place", "地下通道", "top"),
 
     # ---- 道路 ----

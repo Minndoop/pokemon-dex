@@ -99,7 +99,7 @@ export function RouteMapView({ query }) {
               />
               {pins.pins.map((p) => {
                 const on = sel === p.key
-                const r = p.kind === 'route' ? 7 : 5.4
+                const r = p.kind === 'route' ? 6.8 : 4.8
                 return (
                   <g
                     key={p.key}

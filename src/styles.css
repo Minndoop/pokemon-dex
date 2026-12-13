@@ -1828,14 +1828,14 @@ table.tbl tbody tr:hover {
   cursor: pointer;
 }
 .gm-pin circle {
-  fill: rgba(255, 255, 255, 0.86);
-  stroke: rgba(18, 24, 30, 0.55);
-  stroke-width: 1.6;
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: rgba(18, 24, 30, 0.5);
+  stroke-width: 1.5;
   transition: fill 0.14s, stroke 0.14s;
 }
 .gm-pin.route circle {
-  fill: rgba(255, 255, 255, 0.62);
-  stroke: rgba(18, 24, 30, 0.42);
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: rgba(18, 24, 30, 0.4);
 }
 .gm-pin:hover circle {
   fill: #fff;

@@ -1798,9 +1798,13 @@ table.tbl tbody tr:hover {
 }
 .map-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
   align-items: start;
+}
+/* 地图页放宽内容宽度，底图才不至于缩得太小 */
+.content:has(.map-grid) {
+  max-width: 1480px;
 }
 .map-canvas {
   background: var(--surface);
@@ -1815,96 +1819,70 @@ table.tbl tbody tr:hover {
 }
 .map-scroll svg {
   display: block;
+  width: 100%;
   min-width: 640px;
+  height: auto;
 }
-.map-link {
-  fill: none;
-  stroke: var(--ink-3);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.map-link.sea {
-  stroke: var(--ink-3);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-}
-.map-node {
+/* 游戏内底图 + 热点：底图是 TOWN MAP 原图，热点只用小圆点，中文名悬停才浮出 */
+.gm-pin {
   cursor: pointer;
 }
-.map-halos circle {
-  fill: var(--surface);
-  stroke: none;
-}
-.map-node circle {
-  fill: var(--surface);
-  stroke: var(--ink-2);
+.gm-pin circle {
+  fill: rgba(255, 255, 255, 0.86);
+  stroke: rgba(18, 24, 30, 0.55);
   stroke-width: 1.6;
-  transition: fill 0.12s ease, stroke 0.12s ease;
+  transition: fill 0.14s, stroke 0.14s;
 }
-.map-node.city circle {
-  fill: var(--ink);
-  stroke: var(--surface);
-  stroke-width: 2.6;
+.gm-pin.route circle {
+  fill: rgba(255, 255, 255, 0.62);
+  stroke: rgba(18, 24, 30, 0.42);
 }
-.map-node.cave circle {
-  stroke: var(--ink-2);
-  stroke-width: 1.5;
-}
-.map-node.bare circle {
-  stroke-dasharray: 3.4 2.6;
-  opacity: 0.55;
-}
-.map-node:hover circle {
+.gm-pin:hover circle {
+  fill: #fff;
   stroke: var(--accent);
-  fill: var(--accent-soft);
+  stroke-width: 2.2;
 }
-.map-node.city:hover circle {
+.gm-pin.on circle {
   fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2.2;
 }
-.map-node.on circle {
-  fill: var(--accent);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-.map-node.on.city circle {
-  stroke: var(--surface);
-}
-.map-no {
-  font-size: 12px;
-  font-family: var(--mono);
-  fill: var(--ink);
+.gm-no {
+  font-size: 7.4px;
+  font-weight: 700;
+  fill: #23282e;
+  text-anchor: middle;
   pointer-events: none;
   user-select: none;
 }
-.map-node.city .map-no {
-  fill: var(--surface);
+.gm-pin.on .gm-no {
+  fill: #fff;
 }
-.map-node.on .map-no {
-  fill: var(--surface);
-}
-.map-label {
-  font-size: 14px;
-  fill: var(--ink-2);
-  pointer-events: none;
-  user-select: none;
+.gm-tag,
+.gm-name {
+  font-size: 10.6px;
+  fill: #171c22;
   paint-order: stroke;
-  stroke: var(--surface);
-  stroke-width: 3.5px;
+  stroke: #fff;
+  stroke-width: 3.2px;
   stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
 }
-.map-label.city {
-  font-size: 16.5px;
-  font-weight: 500;
-  fill: var(--ink);
-}
-.map-node.on .map-label {
-  fill: var(--accent);
+.gm-name {
+  font-size: 12px;
   font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.12s;
 }
-.map-node:hover .map-label {
-  fill: var(--ink);
+.gm-pin:hover .gm-name,
+.gm-pin.on .gm-name {
+  opacity: 1;
 }
+.gm-pin.on .gm-tag {
+  fill: var(--accent);
+}
+
 .mp-back {
   margin-bottom: 6px;
   padding: 0;
@@ -1917,39 +1895,13 @@ table.tbl tbody tr:hover {
 .mp-back:hover {
   color: var(--accent);
 }
-.map-arch .arch-frame {
-  fill: none;
-  stroke: var(--line);
-  stroke-dasharray: 5 5;
+.mp-sub {
+  margin-bottom: 12px;
 }
-.arch-title {
-  font-size: 12px;
-  fill: var(--ink-3);
-  letter-spacing: 0.04em;
-  user-select: none;
-}
-.map-isle {
-  cursor: pointer;
-}
-.map-isle circle {
-  fill: var(--surface);
-  stroke: var(--ink-2);
-  stroke-width: 1.6;
-  transition: stroke 0.15s;
-}
-.map-isle:hover circle {
-  stroke: var(--accent);
-}
-.map-isle.on circle {
-  fill: var(--accent);
-  stroke: var(--accent);
-}
-.map-label.isle {
-  font-size: 12.5px;
-}
-.map-isle.on .map-label {
-  fill: var(--accent);
-  font-weight: 600;
+.mp-sub-h {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
 }
 .map-legend {
   display: flex;
@@ -1965,33 +1917,26 @@ table.tbl tbody tr:hover {
   gap: 5px;
 }
 .lg-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.4px solid rgba(18, 24, 30, 0.55);
   display: inline-block;
 }
-.lg-ring {
-  width: 9px;
-  height: 9px;
+.lg-num {
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink-2);
-  background: var(--surface);
-  display: inline-block;
-}
-.lg-square {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.4px solid var(--ink-2);
-  background: var(--surface);
-  display: inline-block;
-}
-.lg-dash {
-  width: 14px;
-  height: 0;
-  border-top: 1.6px dashed #93b8c8;
-  display: inline-block;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.3px solid rgba(18, 24, 30, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  color: #23282e;
 }
 .lg-mute {
   color: var(--ink-3);
@@ -2177,6 +2122,12 @@ table.tbl tbody tr:hover {
   }
   .map-canvas {
     min-width: 0;
+  }
+  .map-scroll svg {
+    min-width: 540px;
+  }
+  .map-legend .lg-mute {
+    flex-basis: 100%;
   }
   .map-legend .lg-pan {
     display: inline-flex;

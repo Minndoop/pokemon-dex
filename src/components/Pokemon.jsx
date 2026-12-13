@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useJSON } from '../lib/data'
 import { useStore } from '../store'
 import { go } from '../App'
@@ -28,6 +28,8 @@ export function PokemonView({ id }) {
   const { data: detail } = useJSON(`data/pokemon/${id}.json`)
   const { game, meta } = useStore()
   const [tab, setTab] = useState('图鉴')
+  const [shiny, setShiny] = useState(false)
+  useEffect(() => setShiny(false), [id])
 
   if (!detail) return <Loading text="载入宝可梦数据…" />
 
@@ -52,7 +54,25 @@ export function PokemonView({ id }) {
       </button>
 
       <div className="card hero">
-        <Sprite id={detail.id} className="hero-sprite" />
+        <div
+          className={'hero-fig' + (shiny ? ' on' : '')}
+          role="button"
+          tabIndex={0}
+          aria-pressed={shiny}
+          title={shiny ? '点击切回普通配色' : '点击查看异色'}
+          onClick={() => setShiny((v) => !v)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              setShiny((v) => !v)
+            }
+          }}
+        >
+          <Sprite id={detail.id} className="hero-sprite" shiny={shiny} />
+          <span className="shiny-dot" aria-hidden>
+            ★
+          </span>
+        </div>
         <div>
           <div className="hero-no">
             NATIONAL #{padNo(detail.id)}

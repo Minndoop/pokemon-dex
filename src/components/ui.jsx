@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useStore } from '../store'
 import { spriteUrl } from '../lib/data'
 import { pick, TYPE_COLORS, LANGS, LANG_LABEL, altNames } from '../lib/format'
@@ -47,17 +48,23 @@ export function TriName({ name, cls = '' }) {
   )
 }
 
-export function Sprite({ id, className = 'sprite', size }) {
+export function Sprite({ id, className = 'sprite', size, shiny = false }) {
+  const [shinyBroken, setShinyBroken] = useState(false)
+  useEffect(() => setShinyBroken(false), [id])
+  const useShiny = shiny && !shinyBroken
+
   return (
     <img
       className={className}
-      src={spriteUrl(id)}
+      src={spriteUrl(id, useShiny)}
       alt=""
       loading="lazy"
       width={size}
       height={size}
       onError={(e) => {
-        e.currentTarget.style.visibility = 'hidden'
+        // 异色图缺失时退回普通配色；普通图也失败才隐藏
+        if (useShiny) setShinyBroken(true)
+        else e.currentTarget.style.visibility = 'hidden'
       }}
     />
   )

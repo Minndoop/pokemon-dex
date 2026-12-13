@@ -39,4 +39,4 @@ export function useJSON(path) {
   return { data, error }
 }
 
-export const spriteUrl = (id) => asset(`sprites/${id}.png`)
+export const spriteUrl = (id, shiny) => asset(shiny ? `sprites/shiny/${id}.png` : `sprites/${id}.png`)

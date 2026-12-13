@@ -9,6 +9,7 @@ import { readKanaOpen, writeKanaOpen } from './SearchBox'
 
 const NAV = [
   { key: 'pokedex', label: '图鉴', ico: '◉', path: '/pokedex' },
+  { key: 'map', label: '地图', ico: '⌖', path: '/map' },
   { key: 'moves', label: '招式', ico: '✦', path: '/moves' },
   { key: 'items', label: '道具', ico: '◈', path: '/items' },
   { key: 'guide', label: '攻略', ico: '☰', path: '/guide' },

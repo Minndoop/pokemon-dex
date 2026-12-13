@@ -6,6 +6,7 @@ import { PokemonView } from './components/Pokemon'
 import { MovesView } from './components/Moves'
 import { ItemsView } from './components/Items'
 import { GuideView } from './components/Guide'
+import { RouteMapView } from './components/RouteMap'
 import { JpView } from './components/JpPhrases'
 
 function parseHash() {
@@ -85,6 +86,7 @@ function Routes() {
   else if (seg === 'moves') view = <MovesView query={query} />
   else if (seg === 'items') view = <ItemsView query={query} />
   else if (seg === 'guide') view = <GuideView anchor={id} />
+  else if (seg === 'map') view = <RouteMapView query={query} />
   else if (seg === 'jp') view = <JpView />
   else if (seg === 'jp') view = <JpView />
 

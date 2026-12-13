@@ -423,15 +423,18 @@ function EncTab({ detail }) {
           <div className="loc-head">
             {pick(g.name) || '未知地点'}
             <span className="alt">{altNames(g.name).join(' · ')}</span>
-            {guideByLoc.has(g.key) && (
-              <button
-                className="badge-tm"
-                style={{ marginLeft: 'auto' }}
-                onClick={() => go('/guide/' + guideByLoc.get(g.key))}
-              >
-                查看攻略
-              </button>
-            )}
+            <div className="loc-acts">
+              {game?.key === 'firered-leafgreen' && (
+                <button className="badge-tm" onClick={() => go('/map?loc=' + g.key)}>
+                  地图
+                </button>
+              )}
+              {guideByLoc.has(g.key) && (
+                <button className="badge-tm" onClick={() => go('/guide/' + guideByLoc.get(g.key))}>
+                  查看攻略
+                </button>
+              )}
+            </div>
           </div>
           <div className="loc-body">
             {g.recs.map((r, i) => (

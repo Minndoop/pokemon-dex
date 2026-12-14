@@ -1,1 +1,545 @@
-{"img":"maps/kanto-frlg.png","w":728,"h":545,"pins":[{"key":"indigo-plateau","x":111,"y":163,"kind":"city","short":"","side":""},{"key":"pallet-town","x":166,"y":410,"kind":"city","short":"","side":""},{"key":"viridian-city","x":160,"y":322,"kind":"city","short":"","side":""},{"key":"pewter-city","x":160,"y":202,"kind":"city","short":"","side":""},{"key":"cerulean-city","x":471,"y":148,"kind":"city","short":"","side":""},{"key":"celadon-city","x":379,"y":258,"kind":"city","short":"","side":""},{"key":"saffron-city","x":467,"y":260,"kind":"city","short":"","side":""},{"key":"lavender-town","x":598,"y":262,"kind":"city","short":"","side":""},{"key":"vermilion-city","x":498,"y":340,"kind":"city","short":"","side":""},{"key":"fuchsia-city","x":398,"y":442,"kind":"city","short":"","side":""},{"key":"cinnabar-island","x":134,"y":523,"kind":"city","short":"","side":""},{"key":"kanto-victory-road-2","x":95,"y":218,"kind":"place","short":"","side":""},{"key":"mt-moon","x":312,"y":176,"kind":"place","short":"","side":""},{"key":"rock-tunnel","x":594,"y":166,"kind":"place","short":"","side":""},{"key":"viridian-forest","x":161,"y":258,"kind":"place","short":"","side":""},{"key":"seafoam-islands","x":270,"y":508,"kind":"place","short":"","side":""},{"key":"cerulean-cave","x":505,"y":124,"kind":"place","short":"华蓝洞窟","side":"top"},{"key":"kanto-power-plant","x":548,"y":222,"kind":"place","short":"发电厂","side":"left"},{"key":"digletts-cave","x":522,"y":328,"kind":"place","short":"地鼠洞","side":"right"},{"key":"kanto-safari-zone","x":400,"y":396,"kind":"place","short":"狩猎地带","side":"top"},{"key":"ss-anne","x":492,"y":372,"kind":"place","short":"圣安奴号","side":"bottom"},{"key":"pokemon-tower","x":604,"y":270,"kind":"place","short":"宝可梦塔","side":"right"},{"key":"pokemon-mansion","x":166,"y":520,"kind":"place","short":"宝可梦屋","side":"right"},{"key":"kanto-underground-path","x":430,"y":300,"kind":"place","short":"地下通道","side":"top"},{"key":"kanto-route-23","x":99,"y":248,"kind":"route","short":"23","side":""},{"key":"kanto-route-22","x":122,"y":236,"kind":"route","short":"22","side":""},{"key":"kanto-route-1","x":165,"y":366,"kind":"route","short":"1","side":""},{"key":"kanto-route-2","x":164,"y":290,"kind":"route","short":"2","side":""},{"key":"kanto-route-3","x":230,"y":205,"kind":"route","short":"3","side":""},{"key":"kanto-route-4","x":400,"y":162,"kind":"route","short":"4","side":""},{"key":"kanto-route-24","x":475,"y":114,"kind":"route","short":"24","side":""},{"key":"kanto-route-25","x":525,"y":96,"kind":"route","short":"25","side":""},{"key":"kanto-route-9","x":540,"y":161,"kind":"route","short":"9","side":""},{"key":"kanto-route-10","x":585,"y":238,"kind":"route","short":"10","side":""},{"key":"kanto-route-5","x":465,"y":220,"kind":"route","short":"5","side":""},{"key":"kanto-route-6","x":478,"y":305,"kind":"route","short":"6","side":""},{"key":"kanto-route-7","x":394,"y":254,"kind":"route","short":"7","side":""},{"key":"kanto-route-8","x":560,"y":241,"kind":"route","short":"8","side":""},{"key":"kanto-route-11","x":550,"y":345,"kind":"route","short":"11","side":""},{"key":"kanto-route-12","x":581,"y":315,"kind":"route","short":"12","side":""},{"key":"kanto-route-13","x":525,"y":395,"kind":"route","short":"13","side":""},{"key":"kanto-route-14","x":518,"y":410,"kind":"route","short":"14","side":""},{"key":"kanto-route-15","x":460,"y":430,"kind":"route","short":"15","side":""},{"key":"kanto-route-16","x":340,"y":290,"kind":"route","short":"16","side":""},{"key":"kanto-route-17","x":266,"y":370,"kind":"route","short":"17","side":""},{"key":"kanto-route-18","x":330,"y":435,"kind":"route","short":"18","side":""},{"key":"kanto-sea-route-19","x":405,"y":472,"kind":"route","short":"19","side":""},{"key":"kanto-sea-route-20","x":300,"y":514,"kind":"route","short":"20","side":""},{"key":"kanto-sea-route-21","x":164,"y":448,"kind":"route","short":"21","side":""}],"islands":[{"key":"island-1","name":"一之岛","areas":["one-island","treasure-beach","kindle-road","mt-ember"]},{"key":"island-2","name":"二之岛","areas":["cape-brink"]},{"key":"island-3","name":"三之岛","areas":["three-isle-port","bond-bridge","berry-forest"]},{"key":"island-4","name":"四之岛","areas":["four-island","icefall-cave"]},{"key":"island-5","name":"五之岛","areas":["five-island","five-isle-meadow","water-labyrinth","resort-gorgeous","lost-cave","memorial-pillar"]},{"key":"island-6","name":"六之岛","areas":["water-path","pattern-bush","green-path","outcast-island","ruin-valley","kanto-altering-cave"]},{"key":"island-7","name":"七之岛","areas":["trainer-tower","canyon-entrance","sevault-canyon","tanoby-ruins"]}],"subAreas":{"tanoby-ruins":["monean-chamber","liptoo-chamber","weepth-chamber","dilford-chamber","scufib-chamber","rixy-chamber","viapos-chamber"]}}
+{
+ "img": "maps/kanto-manual.svg",
+ "w": 728,
+ "h": 545,
+ "pins": [
+  {
+   "key": "indigo-plateau",
+   "x": 104.3,
+   "y": 164.6,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "pallet-town",
+   "x": 164.9,
+   "y": 406.9,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "viridian-city",
+   "x": 164.9,
+   "y": 316.0,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "pewter-city",
+   "x": 164.9,
+   "y": 194.9,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "cerulean-city",
+   "x": 468.3,
+   "y": 164.6,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "celadon-city",
+   "x": 377.3,
+   "y": 255.5,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "saffron-city",
+   "x": 468.3,
+   "y": 255.5,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "lavender-town",
+   "x": 589.6,
+   "y": 255.5,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "vermilion-city",
+   "x": 468.3,
+   "y": 346.3,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "fuchsia-city",
+   "x": 407.6,
+   "y": 437.1,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "cinnabar-island",
+   "x": 164.9,
+   "y": 497.7,
+   "kind": "city",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "kanto-victory-road-2",
+   "x": 94.8,
+   "y": 218.0,
+   "kind": "place",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "mt-moon",
+   "x": 311.7,
+   "y": 176.4,
+   "kind": "place",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "rock-tunnel",
+   "x": 593.8,
+   "y": 165.8,
+   "kind": "place",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "viridian-forest",
+   "x": 160.8,
+   "y": 258.1,
+   "kind": "place",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "seafoam-islands",
+   "x": 270.0,
+   "y": 508.0,
+   "kind": "place",
+   "short": "",
+   "side": ""
+  },
+  {
+   "key": "cerulean-cave",
+   "x": 505.0,
+   "y": 120.4,
+   "kind": "place",
+   "short": "华蓝洞窟",
+   "side": "top"
+  },
+  {
+   "key": "kanto-power-plant",
+   "x": 548.3,
+   "y": 242.2,
+   "kind": "place",
+   "short": "发电厂",
+   "side": "left"
+  },
+  {
+   "key": "digletts-cave",
+   "x": 521.7,
+   "y": 333.1,
+   "kind": "place",
+   "short": "地鼠洞",
+   "side": "right"
+  },
+  {
+   "key": "kanto-safari-zone",
+   "x": 399.6,
+   "y": 423.9,
+   "kind": "place",
+   "short": "狩猎地带",
+   "side": "top"
+  },
+  {
+   "key": "ss-anne",
+   "x": 492.2,
+   "y": 362.6,
+   "kind": "place",
+   "short": "圣安奴号",
+   "side": "bottom"
+  },
+  {
+   "key": "pokemon-tower",
+   "x": 599.8,
+   "y": 270.2,
+   "kind": "place",
+   "short": "宝可梦塔",
+   "side": "right"
+  },
+  {
+   "key": "pokemon-mansion",
+   "x": 166.0,
+   "y": 520.0,
+   "kind": "place",
+   "short": "宝可梦屋",
+   "side": "right"
+  },
+  {
+   "key": "kanto-underground-path",
+   "x": 453.5,
+   "y": 299.8,
+   "kind": "place",
+   "short": "地下通道",
+   "side": "top"
+  },
+  {
+   "key": "kanto-route-23",
+   "x": 99.3,
+   "y": 248.3,
+   "kind": "route",
+   "short": "23",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-22",
+   "x": 120.6,
+   "y": 236.2,
+   "kind": "route",
+   "short": "22",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-1",
+   "x": 165.3,
+   "y": 366.4,
+   "kind": "route",
+   "short": "1",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-2",
+   "x": 163.8,
+   "y": 289.9,
+   "kind": "route",
+   "short": "2",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-3",
+   "x": 229.8,
+   "y": 205.1,
+   "kind": "route",
+   "short": "3",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-4",
+   "x": 399.6,
+   "y": 162.0,
+   "kind": "route",
+   "short": "4",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-24",
+   "x": 474.7,
+   "y": 114.3,
+   "kind": "route",
+   "short": "24",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-25",
+   "x": 524.8,
+   "y": 96.1,
+   "kind": "route",
+   "short": "25",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-9",
+   "x": 539.9,
+   "y": 161.2,
+   "kind": "route",
+   "short": "9",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-10",
+   "x": 584.7,
+   "y": 237.7,
+   "kind": "route",
+   "short": "10",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-5",
+   "x": 464.9,
+   "y": 220.3,
+   "kind": "route",
+   "short": "5",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-6",
+   "x": 477.8,
+   "y": 305.0,
+   "kind": "route",
+   "short": "6",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-7",
+   "x": 394.3,
+   "y": 254.3,
+   "kind": "route",
+   "short": "7",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-8",
+   "x": 559.6,
+   "y": 242.2,
+   "kind": "route",
+   "short": "8",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-11",
+   "x": 549.8,
+   "y": 345.2,
+   "kind": "route",
+   "short": "11",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-12",
+   "x": 580.9,
+   "y": 314.9,
+   "kind": "route",
+   "short": "12",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-13",
+   "x": 524.8,
+   "y": 395.1,
+   "kind": "route",
+   "short": "13",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-14",
+   "x": 517.9,
+   "y": 410.3,
+   "kind": "route",
+   "short": "14",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-15",
+   "x": 460.3,
+   "y": 429.9,
+   "kind": "route",
+   "short": "15",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-16",
+   "x": 339.7,
+   "y": 271.7,
+   "kind": "route",
+   "short": "16",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-17",
+   "x": 266.2,
+   "y": 370.1,
+   "kind": "route",
+   "short": "17",
+   "side": ""
+  },
+  {
+   "key": "kanto-route-18",
+   "x": 329.9,
+   "y": 435.2,
+   "kind": "route",
+   "short": "18",
+   "side": ""
+  },
+  {
+   "key": "kanto-sea-route-19",
+   "x": 404.9,
+   "y": 472.3,
+   "kind": "route",
+   "short": "19",
+   "side": ""
+  },
+  {
+   "key": "kanto-sea-route-20",
+   "x": 300.0,
+   "y": 514.0,
+   "kind": "route",
+   "short": "20",
+   "side": ""
+  },
+  {
+   "key": "kanto-sea-route-21",
+   "x": 164.0,
+   "y": 448.0,
+   "kind": "route",
+   "short": "21",
+   "side": ""
+  }
+ ],
+ "islands": [
+  {
+   "key": "island-1",
+   "name": "一之岛",
+   "areas": [
+    "one-island",
+    "treasure-beach",
+    "kindle-road",
+    "mt-ember"
+   ],
+   "mx": 19.5,
+   "my": 83.5,
+   "x": 73.9,
+   "y": 316.0,
+   "page": "123"
+  },
+  {
+   "key": "island-2",
+   "name": "二之岛",
+   "areas": [
+    "cape-brink"
+   ],
+   "mx": 83.5,
+   "my": 91.5,
+   "x": 316.6,
+   "y": 346.3,
+   "page": "123"
+  },
+  {
+   "key": "island-3",
+   "name": "三之岛",
+   "areas": [
+    "three-isle-port",
+    "bond-bridge",
+    "berry-forest"
+   ],
+   "mx": 155.5,
+   "my": 115.5,
+   "x": 589.6,
+   "y": 437.1,
+   "page": "123"
+  },
+  {
+   "key": "island-4",
+   "name": "四之岛",
+   "areas": [
+    "four-island",
+    "icefall-cave"
+   ],
+   "mx": 35.5,
+   "my": 51.5,
+   "x": 134.6,
+   "y": 194.9,
+   "page": "45"
+  },
+  {
+   "key": "island-5",
+   "name": "五之岛",
+   "areas": [
+    "five-island",
+    "five-isle-meadow",
+    "water-labyrinth",
+    "resort-gorgeous",
+    "lost-cave",
+    "memorial-pillar"
+   ],
+   "mx": 139.5,
+   "my": 107.5,
+   "x": 528.9,
+   "y": 406.9,
+   "page": "45"
+  },
+  {
+   "key": "island-6",
+   "name": "六之岛",
+   "areas": [
+    "water-path",
+    "pattern-bush",
+    "green-path",
+    "outcast-island",
+    "ruin-valley",
+    "kanto-altering-cave"
+   ],
+   "mx": 147.5,
+   "my": 59.5,
+   "x": 559.3,
+   "y": 225.2,
+   "page": "67"
+  },
+  {
+   "key": "island-7",
+   "name": "七之岛",
+   "areas": [
+    "trainer-tower",
+    "canyon-entrance",
+    "sevault-canyon",
+    "tanoby-ruins"
+   ],
+   "mx": 51.5,
+   "my": 83.5,
+   "x": 195.3,
+   "y": 316.0,
+   "page": "67"
+  }
+ ],
+ "subAreas": {
+  "tanoby-ruins": [
+   "monean-chamber",
+   "liptoo-chamber",
+   "weepth-chamber",
+   "dilford-chamber",
+   "scufib-chamber",
+   "rixy-chamber",
+   "viapos-chamber"
+  ]
+ },
+ "pages": [
+  {
+   "key": "123",
+   "img": "maps/sevii-123.svg",
+   "label": "1 · 2 · 3 岛",
+   "isles": [
+    "island-1",
+    "island-2",
+    "island-3"
+   ]
+  },
+  {
+   "key": "45",
+   "img": "maps/sevii-45.svg",
+   "label": "4 · 5 岛",
+   "isles": [
+    "island-4",
+    "island-5"
+   ]
+  },
+  {
+   "key": "67",
+   "img": "maps/sevii-67.svg",
+   "label": "6 · 7 岛",
+   "isles": [
+    "island-6",
+    "island-7"
+   ]
+  }
+ ]
+}

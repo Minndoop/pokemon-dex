@@ -1,6 +1,6 @@
 /* 宝可梦攻略百科 · Service Worker
    策略：数据与图标 cache-first（版本化），页面 navigation 走 network-first 回落缓存 */
-const VERSION = 'v1'
+const VERSION = 'v2'
 const CORE = `core-${VERSION}`
 const DATA = `data-${VERSION}`
 

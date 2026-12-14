@@ -33,8 +33,20 @@ export function RouteMapView({ query }) {
   const recs = area?.enc?.[ver] || []
 
   const islands = pins.islands || []
+  const pages = pins.pages || []
   const subAreas = pins.subAreas || {}
   const island = islands.find((i) => i.key === sel)
+
+  // 当前选中的地点属于哪个七岛分页；不属于则显示关都主图
+  const isleKey =
+    island?.key ||
+    islands.find((i) => i.areas.includes(sel))?.key ||
+    (Object.keys(subAreas).find((k) => subAreas[k].includes(sel)) &&
+      islands.find((i) => i.areas.includes(Object.keys(subAreas).find((k) => subAreas[k].includes(sel))))?.key)
+  const page = pages.find((p) => p.isles.includes(isleKey))
+  const viewPins = page
+    ? page.isles.map((k) => islands.find((i) => i.key === k)).filter(Boolean)
+    : pins.pins
   const isleAreas = new Set([...islands.flatMap((i) => i.areas), ...Object.values(subAreas).flat()])
   // 七岛遗迹的七个房间归属「七岛遗迹」，面包屑要多跳一层
   const parentArea = Object.keys(subAreas).find((k) => subAreas[k].includes(sel))
@@ -52,7 +64,7 @@ export function RouteMapView({ query }) {
       <header className="page-head">
         <h1 className="page-title">地图</h1>
         <p className="page-sub">
-          关都（火红／叶绿）· 游戏内的城镇地图原图，白点为可点地点，七之岛收在右侧
+          关都（火红／叶绿）· 按游戏内城镇地图重绘，白点为可点地点，七之岛分三页收在同一处
         </p>
       </header>
 
@@ -82,24 +94,43 @@ export function RouteMapView({ query }) {
 
       <div className="map-grid">
         <div className="map-canvas">
+          <div className="map-views">
+            <button
+              className={'mv-btn' + (page ? '' : ' on')}
+              onClick={() => setSel('pallet-town')}
+            >
+              关都
+            </button>
+            {pages.map((p) => (
+              <button
+                key={p.key}
+                className={'mv-btn' + (page?.key === p.key ? ' on' : '')}
+                onClick={() => setSel(p.isles[0])}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
           <div className="map-scroll">
             <svg
               viewBox={`0 0 ${pins.w} ${pins.h}`}
               className="gm"
               role="img"
-              aria-label="关都地区城镇地图"
+              aria-label={page ? `七之岛 ${page.label}` : '关都地区城镇地图'}
             >
               <image
-                href={asset(pins.img)}
+                href={asset(page ? page.img : pins.img)}
                 x="0"
                 y="0"
                 width={pins.w}
                 height={pins.h}
                 preserveAspectRatio="none"
               />
-              {pins.pins.map((p) => {
+              {viewPins.map((p) => {
                 const on = sel === p.key
-                const r = p.kind === 'route' ? 6.8 : 4.8
+                const isle = p.kind === 'isle' || p.page
+                const r = p.kind === 'route' ? 6.8 : isle ? 7.2 : 4.8
+                const nm = isle ? p.name : pick(areas[p.key]?.name || { zh: p.key })
                 return (
                   <g
                     key={p.key}
@@ -107,7 +138,7 @@ export function RouteMapView({ query }) {
                     className={'gm-pin ' + p.kind + (on ? ' on' : '')}
                     onClick={() => setSel(p.key)}
                   >
-                    <title>{pick(areas[p.key]?.name || { zh: p.key })}</title>
+                    <title>{nm}</title>
                     <circle cx={p.x} cy={p.y} r={r} />
                     {p.kind === 'route' && (
                       <text x={p.x} y={p.y + 2.6} textAnchor="middle" className="gm-no">
@@ -128,11 +159,11 @@ export function RouteMapView({ query }) {
                     )}
                     <text
                       x={p.x}
-                      y={p.y - 11}
+                      y={isle ? p.y - 13 : p.y - 11}
                       textAnchor="middle"
-                      className="gm-name"
+                      className={isle ? 'gm-name isle' : 'gm-name'}
                     >
-                      {pick(areas[p.key]?.name || { zh: p.key })}
+                      {nm}
                     </text>
                   </g>
                 )
@@ -143,7 +174,9 @@ export function RouteMapView({ query }) {
           <div className="map-legend">
             <span><i className="lg-dot" />可点地点</span>
             <span><i className="lg-num">7</i>数字＝道路编号</span>
-            <span className="lg-mute">底图为游戏内 TOWN MAP，英文地名是原图自带的</span>
+            <span className="lg-mute">
+              {page ? '底图按游戏内 TOWN MAP 重绘，七岛分三页' : '底图按游戏内 TOWN MAP 重绘，不含英文标注'}
+            </span>
             <span className="lg-pan">← 左右滑动查看完整地图 →</span>
           </div>
         </div>

@@ -1817,6 +1817,33 @@ table.tbl tbody tr:hover {
   overflow-x: auto;
   border-radius: 12px;
 }
+/* 关都 / 七岛分页切换 */
+.map-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 2px 9px;
+}
+.mv-btn {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #6b7280;
+  cursor: pointer;
+}
+.mv-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mv-btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 .map-scroll svg {
   display: block;
   width: 100%;
@@ -1878,6 +1905,11 @@ table.tbl tbody tr:hover {
 .gm-pin:hover .gm-name,
 .gm-pin.on .gm-name {
   opacity: 1;
+}
+/* 七岛分页里只有两三个岛，名字常显 */
+.gm-name.isle {
+  opacity: 1;
+  font-size: 13px;
 }
 .gm-pin.on .gm-tag {
   fill: var(--accent);

@@ -98,6 +98,17 @@ export function PokemonView({ id }) {
             {detail.baby && <span className="tag">幼年宝可梦</span>}
             <span className="tag">第 {detail.gen} 世代</span>
           </div>
+          {detail.abilities?.length > 0 && (
+            <div className="hero-abs">
+              <span className="hero-abs-k">特性</span>
+              {detail.abilities.map((a) => (
+                <span className="hero-abs-item" key={a.id + String(a.hidden)}>
+                  {pick(a.name)}
+                  {a.hidden && <em className="hero-abs-h">隐藏</em>}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -118,12 +129,45 @@ export function PokemonView({ id }) {
   )
 }
 
+/* ------------------------------------------------------------ 特性 */
+function AbilitiesCard({ detail, pad = '16px 20px' }) {
+  if (!detail.abilities?.length) return null
+  return (
+    <div className="card" style={{ padding: pad }}>
+      <div className="section-label" style={{ marginTop: 0 }}>
+        特性
+      </div>
+      <div style={{ display: 'grid', gap: 12 }}>
+        {detail.abilities.map((a) => (
+          <div key={a.id + String(a.hidden)}>
+            <div style={{ fontWeight: 700, fontSize: 14 }}>
+              {pick(a.name)}
+              <span style={{ fontWeight: 400, color: 'var(--ink-3)', fontSize: 11, marginLeft: 8 }}>
+                {altNames(a.name).join(' · ')}
+              </span>
+              {a.hidden && (
+                <span className="tag" style={{ marginLeft: 8 }}>
+                  隐藏特性
+                </span>
+              )}
+            </div>
+            {pick(a.desc) && (
+              <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 2 }}>{pick(a.desc)}</div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------ 图鉴 */
 function FlavorTab({ detail, total }) {
   const langs = langOrder()
   const labels = LANG_FULL
   return (
     <div style={{ display: 'grid', gap: 14 }}>
+      <AbilitiesCard detail={detail} pad="14px 18px" />
       {langs.map((l) =>
         detail.flavor?.[l] ? (
           <div className="card" style={{ padding: '14px 18px' }} key={l}>
@@ -530,31 +574,7 @@ function DataTab({ detail }) {
         </div>
       </div>
 
-      <div className="card" style={{ padding: '16px 20px' }}>
-        <div className="section-label" style={{ marginTop: 0 }}>
-          特性
-        </div>
-        <div style={{ display: 'grid', gap: 12 }}>
-          {detail.abilities?.map((a) => (
-            <div key={a.id + String(a.hidden)}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
-                {pick(a.name)}
-                <span style={{ fontWeight: 400, color: 'var(--ink-3)', fontSize: 11, marginLeft: 8 }}>
-                  {altNames(a.name).join(' · ')}
-                </span>
-                {a.hidden && (
-                  <span className="tag" style={{ marginLeft: 8 }}>
-                    隐藏特性
-                  </span>
-                )}
-              </div>
-              {pick(a.desc) && (
-                <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 2 }}>{pick(a.desc)}</div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+      <AbilitiesCard detail={detail} />
 
       {detail.forms?.length > 0 && (
         <div className="card" style={{ padding: '16px 20px' }}>
